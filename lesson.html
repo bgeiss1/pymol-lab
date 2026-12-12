@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson · PyMOL Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pymol.css">
+<script src="vendor/3Dmol-min.js"></script>
+</head>
+<body>
+<header class="top"></header>
+<main class="page lesson wide">
+  <section class="intro">
+    <p class="eyebrow" id="lesson-num"></p>
+    <h1 id="lesson-title"></h1>
+    <details class="reading" id="reading">
+      <summary>Read this first</summary>
+      <div class="prose" id="lesson-intro"></div>
+    </details>
+  </section>
+
+  <nav class="ex-tabs" id="ex-tabs" role="tablist" aria-label="Exercises"></nav>
+
+  <div class="work pm-work">
+    <section class="task card">
+      <p class="eyebrow" id="ex-kind"></p>
+      <h2 id="ex-title"></h2>
+      <div class="prose" id="ex-prompt"></div>
+      <div class="checks-wrap">
+        <p class="label">What PyMOL should show</p>
+        <ul class="checks" id="checks" aria-live="polite"></ul>
+      </div>
+      <div class="questions" id="questions" hidden></div>
+      <ol class="hints" id="hints"></ol>
+      <div class="task-acts">
+        <button type="button" class="btn" id="hint-btn">Hint</button>
+        <button type="button" class="btn ghost" id="sol-btn">Show the steps</button>
+        <button type="button" class="btn ghost" id="restart">Start over</button>
+      </div>
+      <div class="solution prose" id="solution" hidden></div>
+      <p class="res-done" id="done-msg" hidden></p>
+      <a class="btn primary next" id="next-ex" href="#" hidden></a>
+    </section>
+
+    <section class="desk-side">
+      <p class="py-status" id="status" role="status" hidden></p>
+      <div id="desk"></div>
+      <p class="muted small">Left drag rotates. Right drag or the scroll wheel zooms. Middle drag (or Ctrl and drag) moves the molecule. Type commands at <code>PyMOL&gt;</code> and press Enter. The up arrow brings back the last command, and Tab finishes a command name.</p>
+    </section>
+  </div>
+</main>
+<footer class="foot"><p>This is a practice copy of open-source PyMOL 3 that runs in your browser. It copies the window, menus and commands you will use in real PyMOL, but not every option. Nothing you do is sent anywhere, and your progress is saved in this browser only.</p></footer>
+<script type="module" src="js/lesson.js"></script>
+</body>
+</html>

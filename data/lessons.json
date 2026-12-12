@@ -1,0 +1,1496 @@
+{
+ "title": "PyMOL Lab",
+ "subtitle": "MIP 662 · practice with PyMOL 3",
+ "intro": "<p>PyMOL is the program we use to look at protein structures and make figures of them. These lessons teach both halves of PyMOL: the menus you click and the commands you type. Every menu item in PyMOL runs a command, so we show the two side by side. The menus are quicker to find, and the commands are faster, exact and easy to save in a script.</p><p>Each exercise opens a practice copy of open-source PyMOL 3 inside this page, with the same menus, object panel and command line as the real program. The structures are the ones from this course: the dengue virus NS5 methyltransferase (3EVG) and two of our RFD4-Proteina binders against bat IL-15, each with its AlphaFold2 refold. A list beside each task ticks off the steps as you do them. Download the same files below and repeat every exercise in real PyMOL.</p><p>The numbers in the answer boxes (atom counts, distances, RMSDs) were checked against real PyMOL. The practice copy prints the same output lines real PyMOL does.</p>",
+ "filesIntro": "<p>These are the files the practice PyMOL loads. We removed hydrogens and solvent, and numbered IL-15 from residue 17 so it matches the hotspot numbers we used in BindCraft and RFD4. The B-factor column of the AlphaFold2 models holds pLDDT.</p>",
+ "install": "<p>Open-source PyMOL is free. The simplest install on Mac, Windows or Linux uses conda: <code>conda install -c conda-forge pymol-open-source</code>, then start it by typing <code>pymol</code>. These lessons match open-source PyMOL 3. Schr&ouml;dinger also distributes a licensed build of PyMOL with the same menus and commands, and everything in these lessons works there too.</p><p>To use the course files in real PyMOL, download them to one folder, start PyMOL, and type <code>cd</code> followed by that folder, exactly as in lesson 2. <code>fetch 3evg</code> downloads 3EVG straight from the PDB, but our copy has hydrogens and waters removed, so use the download for the numbers in the answer boxes to match.</p>",
+ "files": [
+  {
+   "name": "3evg.pdb",
+   "about": "Dengue virus 2 NS5 methyltransferase (PDB 3EVG), apo, one chain, residues 8 to 264, 2,023 atoms.",
+   "size": "164 KB"
+  },
+  {
+   "name": "il15_design24.pdb",
+   "about": "RFD4-Proteina design 24: bat IL-15 (chain A, residues 17 to 133) with an 83 residue binder (chain B) aimed at Face A.",
+   "size": "125 KB"
+  },
+  {
+   "name": "il15_design24_af2.pdb",
+   "about": "AlphaFold2 refold of design 24 from its sequences alone. B-factors are pLDDT.",
+   "size": "125 KB"
+  },
+  {
+   "name": "il15_design13.pdb",
+   "about": "RFD4-Proteina design 13 from the same run, a binder that does not refold well.",
+   "size": "139 KB"
+  },
+  {
+   "name": "il15_design13_af2.pdb",
+   "about": "AlphaFold2 refold of design 13. B-factors are pLDDT.",
+   "size": "139 KB"
+  },
+  {
+   "name": "interface_figure.pml",
+   "about": "A PyMOL script that builds the lesson 8 interface figure. Open it in a text editor to read it.",
+   "size": "1 KB"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "window",
+   "title": "The PyMOL window",
+   "summary": "The menus, the command line, the object panel and the mouse.",
+   "intro": "<p>PyMOL has two ways to do almost everything. You can click through the menus, or you can type a command at the <code>PyMOL&gt;</code> prompt. Both run the same machine underneath. In fact, every menu item in PyMOL is a command, and these lessons show you the command next to each click so you learn both.</p><p>The window has four parts. The <b>menu bar</b> runs along the top (File, Display, Setting, Wizard and the rest). Below it is the <b>output</b> box, where PyMOL reports what it did, and the <b>command line</b> marked <code>PyMOL&gt;</code>. The black area is the <b>3D view</b>. On its right is the <b>object panel</b>, with one row for every object and selection. Each row has five small buttons: <b>A</b> (action), <b>S</b> (show), <b>H</b> (hide), <b>L</b> (label) and <b>C</b> (color).</p><p>The mouse works like this in the 3D view. Left drag rotates. Right drag or the scroll wheel zooms. Middle drag (or Ctrl and left drag on a trackpad) moves the molecule. A single left click on an atom selects its residue. The box at the bottom right of the panel (the mouse matrix) is the cheat sheet PyMOL keeps for this.</p><p>The structure here is 3EVG, the methyltransferase domain of the dengue virus 2 NS5 protein. It is the same protein you used as a BindCraft target.</p>",
+   "exercises": [
+    {
+     "id": "look",
+     "title": "Look around and reset",
+     "prompt": "<p>We loaded <span class=\"mono\">3evg.pdb</span> for you. Rotate it with the left mouse button and zoom with the right button or the scroll wheel until you lose track of it. Then bring it back two ways. First click the <b>Reset</b> button (top right). Then type <code>orient</code> at the <code>PyMOL&gt;</code> prompt and press Enter.</p><p><b>Reset</b> puts the camera back where it started. <code>orient</code> turns the molecule so its longest dimension runs left to right, which is usually the most useful view.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "name": "reset",
+       "say": "Click the Reset button",
+       "via": "menu"
+      },
+      {
+       "type": "did",
+       "name": "orient",
+       "say": "Type orient at the PyMOL> prompt",
+       "via": "cmd"
+      }
+     ],
+     "hints": [
+      "<p>The Reset button is in the block of buttons to the right of the output box.</p>",
+      "<p>Click in the box next to <code>PyMOL&gt;</code>, type <code>orient</code>, and press Enter.</p>"
+     ],
+     "explain": "<ol><li>Drag in the black area to rotate and zoom.</li><li>Click <b>Reset</b>.</li><li>Type <code>orient</code> and press Enter.</li></ol>",
+     "questions": [
+      {
+       "ask": "<p>What name did PyMOL give the object it made from <span class=\"mono\">3evg.pdb</span>? Look at the object panel.</p>",
+       "type": "text",
+       "answer": [
+        "3evg"
+       ],
+       "hint": "PyMOL names an object after its file, without the .pdb ending."
+      }
+     ]
+    },
+    {
+     "id": "toggle",
+     "title": "Hide and show an object",
+     "prompt": "<p>Click the name <b>3evg</b> in the object panel. The protein disappears but the object is still there, just turned off (its name goes grey). Click the name again to bring it back.</p><p>Now do the same thing by typing. <code>disable 3evg</code> turns the object off and <code>enable 3evg</code> turns it back on.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "name": "disable",
+       "say": "Turn 3evg off by clicking its name",
+       "via": "menu"
+      },
+      {
+       "type": "did",
+       "name": "disable",
+       "say": "Turn 3evg off with the disable command",
+       "via": "cmd"
+      },
+      {
+       "type": "object",
+       "name": "3evg",
+       "enabled": true,
+       "say": "End with 3evg turned on"
+      }
+     ],
+     "hints": [
+      "<p>Click the name itself, not the A S H L C buttons.</p>",
+      "<p>Type <code>disable 3evg</code>, then <code>enable 3evg</code>.</p>"
+     ],
+     "explain": "<ol><li>Click <b>3evg</b> in the panel twice.</li><li>Type <code>disable 3evg</code>, then <code>enable 3evg</code>.</li></ol>"
+    },
+    {
+     "id": "help",
+     "title": "Ask PyMOL for help",
+     "prompt": "<p>Every PyMOL command has a help page you can read without leaving the program. Type <code>help show</code> and read what PyMOL prints in the output box. Then type <code>help as</code>.</p><p>Scroll the output box if the text runs off the top. The USAGE line gives the shape of the command, and the words in square brackets are optional.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "name": "help",
+       "say": "Read the help for show",
+       "with": {
+        "topic": "show"
+       }
+      },
+      {
+       "type": "did",
+       "name": "help",
+       "say": "Read the help for as",
+       "with": {
+        "topic": "as"
+       }
+      }
+     ],
+     "hints": [
+      "<p>Type <code>help show</code> and press Enter.</p>"
+     ],
+     "explain": "<ol><li>Type <code>help show</code>.</li><li>Type <code>help as</code>.</li></ol>",
+     "questions": [
+      {
+       "ask": "<p>How is <code>as</code> different from <code>show</code>?</p>",
+       "type": "choice",
+       "options": [
+        "as draws the new representation and hides all the others on those atoms",
+        "as only works on whole objects",
+        "as and show do the same thing"
+       ],
+       "answer": "as draws the new representation and hides all the others on those atoms",
+       "hint": "Read the DESCRIPTION part of help as."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "title": "Load files and name objects",
+   "summary": "The working folder, File > Open versus load, object names, renaming and deleting.",
+   "intro": "<p>PyMOL reads files from its <b>working folder</b>, the same idea as the current directory in a Linux shell. Three commands borrowed from the shell tell you where you are: <code>pwd</code> prints the folder, <code>ls</code> lists it, and <code>cd</code> moves to another one. In real PyMOL the working folder starts wherever PyMOL was launched, so <code>pwd</code> is the first thing to check when a file will not load.</p><p>There are two ways to open a file. <b>File &gt; Open...</b> shows a file browser. <code>load 3evg.pdb</code> does the same from the command line, and <code>load 3evg.pdb, mtase</code> also names the new object <b>mtase</b>. Object names matter because every later command refers to them.</p><p>Real PyMOL can also download a structure straight from the PDB with <code>fetch 3evg</code> (or <b>File &gt; Get PDB...</b>). This practice copy has no internet, so fetch fails here. On your own computer it is the quickest way to get a published structure.</p>",
+   "exercises": [
+    {
+     "id": "where",
+     "title": "Where am I?",
+     "prompt": "<p>PyMOL is open with nothing loaded. Type <code>pwd</code> to see the working folder, then <code>ls</code> to list what is in it.</p>",
+     "setup": {},
+     "checks": [
+      {
+       "type": "did",
+       "name": "pwd",
+       "say": "Print the working folder with pwd"
+      },
+      {
+       "type": "did",
+       "name": "ls",
+       "say": "List the folder with ls"
+      }
+     ],
+     "hints": [
+      "<p>Type <code>pwd</code>, press Enter, then type <code>ls</code>.</p>"
+     ],
+     "explain": "<ol><li><code>pwd</code></li><li><code>ls</code></li></ol>",
+     "questions": [
+      {
+       "ask": "<p>How many <span class=\"mono\">.pdb</span> files are in the working folder?</p>",
+       "type": "number",
+       "answer": 5,
+       "tol": 0,
+       "hint": "Count the names that end in .pdb in the ls output."
+      },
+      {
+       "ask": "<p>What is the last folder name in the path <code>pwd</code> printed?</p>",
+       "type": "text",
+       "answer": [
+        "pymol"
+       ],
+       "hint": "The path ends .../MIP662/something."
+      }
+     ]
+    },
+    {
+     "id": "open",
+     "title": "Open a file from the menu",
+     "prompt": "<p>Choose <b>File &gt; Open...</b>, click <span class=\"mono\">3evg.pdb</span> and press <b>Open</b>. Watch the output box: PyMOL prints a <code>CmdLoad</code> line naming the object it made.</p>",
+     "setup": {},
+     "checks": [
+      {
+       "type": "object",
+       "file": "3evg.pdb",
+       "say": "Load 3evg.pdb"
+      },
+      {
+       "type": "did",
+       "name": "load",
+       "say": "Use File > Open...",
+       "via": "menu"
+      }
+     ],
+     "hints": [
+      "<p>File is the first item in the menu bar.</p>"
+     ],
+     "explain": "<ol><li>File &gt; Open...</li><li>Click 3evg.pdb, then Open.</li></ol>"
+    },
+    {
+     "id": "load",
+     "title": "Load and name with a command",
+     "prompt": "<p>Now load design 24, one of our RFD4-Proteina binders against bat IL-15, and give it a short name. Type</p><pre>load il15_design24.pdb, design24</pre><p>The part after the comma is the object name. Without it, PyMOL would call the object <b>il15_design24</b>.</p>",
+     "setup": {},
+     "checks": [
+      {
+       "type": "object",
+       "name": "design24",
+       "file": "il15_design24.pdb",
+       "say": "Load il15_design24.pdb as an object called design24"
+      },
+      {
+       "type": "did",
+       "name": "load",
+       "say": "Load it by typing",
+       "via": "cmd"
+      }
+     ],
+     "hints": [
+      "<p>Type the whole line exactly, comma included.</p>"
+     ],
+     "explain": "<pre>load il15_design24.pdb, design24</pre>",
+     "questions": [
+      {
+       "ask": "<p>How many chains does the design have? Type <code>util.cbc</code> to color each chain differently, then count the colors.</p>",
+       "type": "number",
+       "answer": 2,
+       "tol": 0,
+       "hint": "IL-15 is chain A and the binder is chain B."
+      }
+     ]
+    },
+    {
+     "id": "rename",
+     "title": "Rename and delete",
+     "prompt": "<p>Two objects are loaded. Rename <b>3evg</b> to <b>mtase</b> with the menu: click the <b>A</b> button on the 3evg row and choose <b>rename object</b>, then type the new name. Then delete the design object by typing <code>delete il15_design24</code>.</p><p>The command for renaming is <code>set_name 3evg, mtase</code>, if you prefer to type it next time.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb",
+       "il15_design24.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "object",
+       "name": "mtase",
+       "file": "3evg.pdb",
+       "say": "Rename 3evg to mtase"
+      },
+      {
+       "type": "object",
+       "file": "il15_design24.pdb",
+       "absent": true,
+       "say": "Delete il15_design24"
+      },
+      {
+       "type": "did",
+       "name": "delete",
+       "say": "Delete it with the delete command",
+       "via": "cmd"
+      }
+     ],
+     "hints": [
+      "<p>A is the first of the five buttons on the 3evg row.</p>",
+      "<p>Type <code>delete il15_design24</code>.</p>"
+     ],
+     "explain": "<ol><li>A &gt; rename object, type mtase, OK.</li><li><code>delete il15_design24</code></li></ol>"
+    }
+   ]
+  },
+  {
+   "id": "reps",
+   "title": "Representations",
+   "summary": "Cartoon, lines, sticks, spheres and surface, from the S and H menus and with show, hide and as.",
+   "intro": "<p>A <b>representation</b> is how PyMOL draws atoms: lines, sticks, spheres, cartoon, surface, mesh, dots or labels. An atom can show several representations at once, and every atom keeps its own list. That is why you can draw a protein as a cartoon and still show a few side chains as sticks.</p><p>The <b>S</b> (show) and <b>H</b> (hide) buttons on each object row add and remove representations. The commands are <code>show</code>, <code>hide</code> and <code>as</code>, and each takes a representation and a selection: <code>show sticks, resi 61</code> adds sticks to residue 61, <code>hide everything, 3evg</code> clears the object, and <code>as cartoon</code> replaces whatever is shown with cartoon only.</p><p>When a protein loads, PyMOL draws the chain as a cartoon. The cartoon follows the backbone and draws helices as spirals and strands as arrows, so it shows the fold at a glance. Sticks show side chains, spheres show how much space atoms fill, and the surface shows the shape another molecule would touch.</p><p>In the NS5 methyltransferase, four residues do the chemistry: Lys61, Asp146, Lys181 and Glu217. This group is called the catalytic tetrad, and we will use it in several lessons.</p>",
+   "exercises": [
+    {
+     "id": "menus",
+     "title": "Show and hide from the menus",
+     "prompt": "<p>Use the menus only for this one. On the <b>3evg</b> row, click <b>H</b> and choose <b>everything</b>. The view goes empty. Then click <b>S</b> and choose <b>cartoon</b>. Finally click <b>S</b> again and choose <b>lines</b>.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "name": "hide",
+       "say": "Hide everything from the H menu",
+       "via": "menu",
+       "with": {
+        "rep": "everything"
+       }
+      },
+      {
+       "type": "rep",
+       "rep": "cartoon",
+       "selection": "3evg and polymer",
+       "say": "Show the cartoon from the S menu"
+      },
+      {
+       "type": "rep",
+       "rep": "lines",
+       "selection": "3evg",
+       "say": "Show lines on every atom"
+      }
+     ],
+     "hints": [
+      "<p>H is the third of the five buttons on the 3evg row.</p>"
+     ],
+     "explain": "<ol><li>H &gt; everything</li><li>S &gt; cartoon</li><li>S &gt; lines</li></ol>"
+    },
+    {
+     "id": "typed",
+     "title": "The same thing typed, plus sticks",
+     "prompt": "<p>Now type it. Clear the view, draw the cartoon, and add sticks for the four tetrad residues:</p><pre>hide everything\nshow cartoon\nshow sticks, resi 61+146+181+217</pre><p>The <code>+</code> in <code>resi 61+146+181+217</code> means \"or\" inside a list of residue numbers. Rotate the protein and find the four side chains close together in the middle of the domain.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "rep",
+       "rep": "sticks",
+       "selection": "3evg and resi 61+146+181+217",
+       "say": "Show sticks for residues 61, 146, 181 and 217"
+      },
+      {
+       "type": "repOnly",
+       "rep": "sticks",
+       "selection": "resi 61+146+181+217",
+       "say": "Sticks on the tetrad only"
+      },
+      {
+       "type": "rep",
+       "rep": "cartoon",
+       "selection": "3evg and polymer",
+       "say": "Keep the cartoon"
+      },
+      {
+       "type": "did",
+       "name": "show",
+       "say": "Type the show commands",
+       "via": "cmd"
+      }
+     ],
+     "hints": [
+      "<p>If lines are still showing, <code>hide lines</code> removes them.</p>"
+     ],
+     "explain": "<pre>hide everything\nshow cartoon\nshow sticks, resi 61+146+181+217</pre>",
+     "questions": [
+      {
+       "ask": "<p>Which residue name is residue 146? Click one of its atoms and read the output, or type <code>iterate resi 146 and name CA, print(resn)</code>.</p>",
+       "type": "text",
+       "answer": [
+        "ASP",
+        "Asp",
+        "aspartate",
+        "aspartic acid"
+       ],
+       "hint": "It is the D of the K-D-K-E tetrad."
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "title": "A see-through surface",
+     "prompt": "<p>Show the molecular surface on top of the cartoon with <code>show surface</code>. The surface hides everything inside it, so make it see-through from the menu: <b>Setting &gt; Transparency &gt; Surface &gt; 50%</b>.</p><p>The menu item is a command too. It runs <code>set transparency, 0.5</code>, and PyMOL reports the change in the output box.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "show sticks, resi 61+146+181+217"
+      ]
+     },
+     "checks": [
+      {
+       "type": "rep",
+       "rep": "surface",
+       "selection": "3evg and polymer",
+       "say": "Show the surface"
+      },
+      {
+       "type": "setting",
+       "name": "transparency",
+       "value": 0.5,
+       "say": "Make the surface 50% transparent"
+      },
+      {
+       "type": "did",
+       "name": "set",
+       "say": "Set the transparency from the Setting menu",
+       "via": "menu"
+      }
+     ],
+     "hints": [
+      "<p>Type <code>show surface</code> first. Then open Setting in the menu bar.</p>"
+     ],
+     "explain": "<ol><li><code>show surface</code></li><li>Setting &gt; Transparency &gt; Surface &gt; 50%</li></ol>"
+    }
+   ]
+  },
+  {
+   "id": "color",
+   "title": "Color",
+   "summary": "The C menu, color by chain and element, the background, and coloring AlphaFold confidence.",
+   "intro": "<p>Every atom has one color, and every representation of that atom uses it. The <b>C</b> button on an object row lists PyMOL's color schemes: by element, by chain, by secondary structure, spectrum and plain colors. The <code>color</code> command does the same: <code>color marine, chain A</code> colors every atom in chain A.</p><p>Coloring \"by element\" leaves carbons alone and colors the other atoms by type: nitrogen blue, oxygen red, sulfur yellow. PyMOL calls this <code>util.cnc</code> (color non-carbons). It is the usual finish after you color a chain, so side chains still show which atoms are polar.</p><p><code>spectrum</code> colors atoms along a range of numbers. <code>spectrum b</code> uses the B-factor column of the PDB file. In a crystal structure that column holds how much each atom moves. AlphaFold2 writes its pLDDT confidence (0 to 100) into the same column, so <code>spectrum b</code> on an AlphaFold model colors it by confidence.</p><p>The background color is separate: <code>bg_color white</code>, or <b>Display &gt; Background &gt; White</b>.</p>",
+   "exercises": [
+    {
+     "id": "chains",
+     "title": "Color by chain from the menus",
+     "prompt": "<p>This is the IL-15 binder design 24. Chain A is bat IL-15 and chain B is the designed binder. Click <b>C</b> on its row, then <b>by chain &gt; by chain</b>. Then set a white background with <b>Display &gt; Background &gt; White</b>.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "chainColors",
+       "selection": "il15_design24",
+       "say": "Give each chain its own color"
+      },
+      {
+       "type": "background",
+       "color": "white",
+       "say": "Make the background white"
+      },
+      {
+       "type": "did",
+       "name": "set",
+       "say": "Use the Display menu for the background",
+       "via": "menu"
+      }
+     ],
+     "hints": [
+      "<p>C is the last of the five buttons.</p>"
+     ],
+     "explain": "<ol><li>C &gt; by chain &gt; by chain</li><li>Display &gt; Background &gt; White</li></ol>"
+    },
+    {
+     "id": "typed",
+     "title": "Choose the colors yourself",
+     "prompt": "<p>Type these three commands:</p><pre>color marine, chain A\ncolor orange, chain B\nutil.cnc</pre><p>The last one puts the element colors back on the nitrogens, oxygens and sulfurs. Show the side chains with <code>show sticks</code> to see the effect.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "color",
+       "color": "marine",
+       "selection": "il15_design24 and chain A and elem C",
+       "say": "Chain A carbons marine"
+      },
+      {
+       "type": "color",
+       "color": "orange",
+       "selection": "il15_design24 and chain B and elem C",
+       "say": "Chain B carbons orange"
+      },
+      {
+       "type": "color",
+       "color": "oxygen",
+       "selection": "il15_design24 and elem O",
+       "say": "Oxygens back to red with util.cnc"
+      }
+     ],
+     "hints": [
+      "<p><code>util.cnc</code> needs no selection. It works on everything.</p>"
+     ],
+     "explain": "<pre>color marine, chain A\ncolor orange, chain B\nutil.cnc\nshow sticks</pre>"
+    },
+    {
+     "id": "plddt",
+     "title": "Color an AlphaFold model by confidence",
+     "prompt": "<p>This is the AlphaFold2 prediction for design 24, made from the sequence alone. Its B-factor column holds pLDDT. Color it so low confidence is red and high confidence is blue:</p><pre>spectrum b, red_white_blue</pre><p>Read the <code>Spectrum: range</code> line PyMOL prints. It gives the lowest and highest pLDDT in the model.</p>",
+     "setup": {
+      "load": [
+       "il15_design24_af2.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "spectrum",
+       "by": "b",
+       "palette": "red_white_blue",
+       "selection": "il15_design24_af2",
+       "say": "Color the model by pLDDT, red to blue"
+      }
+     ],
+     "hints": [
+      "<p>The palette name has underscores: red_white_blue.</p>"
+     ],
+     "explain": "<pre>spectrum b, red_white_blue</pre>",
+     "questions": [
+      {
+       "ask": "<p>What is the lowest pLDDT in the model, to one decimal place?</p>",
+       "type": "number",
+       "answer": 27.8,
+       "tol": 0.05,
+       "hint": "It is the first number in the Spectrum: range line."
+      },
+      {
+       "ask": "<p>Which chain did AlphaFold2 predict with low confidence?</p>",
+       "type": "choice",
+       "options": [
+        "Chain A, IL-15",
+        "Chain B, the binder",
+        "Both about the same"
+       ],
+       "answer": "Chain A, IL-15",
+       "hint": "Red is low confidence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "select",
+   "title": "Selections",
+   "summary": "Clicking residues, the sequence viewer, the select command, and selection operators.",
+   "intro": "<p>A <b>selection</b> is a named group of atoms. Clicking an atom in the 3D view (or a letter in the sequence viewer) adds its residue to a selection called <b>(sele)</b>, which shows up in the object panel with pink dots on its atoms. The <b>A</b> menu on the (sele) row then acts on just those atoms.</p><p>Typing is more exact. <code>select tetrad, resi 61+146+181+217</code> makes a selection called <b>tetrad</b>. Selections combine with words: <code>and</code>, <code>or</code>, <code>not</code>, <code>byres</code> (expand to whole residues), and distance operators such as <code>within 5 of</code> and <code>around 5</code>. For example, <code>select pocket, byres (3evg within 5 of tetrad) and not tetrad</code> picks every residue with an atom within 5 &Aring; of the tetrad, minus the tetrad itself.</p><p>Common keywords: <code>chain A</code>, <code>resi 50-60</code>, <code>resn LYS</code>, <code>name CA</code> (atom name), <code>elem O</code>, <code>polymer</code>, <code>hetatm</code>, <code>ss H</code> (helix). <code>count_atoms</code> tells you how many atoms a selection holds, which is the quickest way to check it.</p>",
+   "exercises": [
+    {
+     "id": "seq",
+     "title": "Click residues in the sequence viewer",
+     "prompt": "<p>Turn on the sequence viewer with <b>Display &gt; Sequence</b>. A strip of one letter codes appears above the molecule. Click the K at position 61, the D at 146 and the K at 181. Each click adds a residue to <b>(sele)</b>. Click a residue again to remove it.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "seqView",
+       "say": "Turn on the sequence viewer"
+      },
+      {
+       "type": "did",
+       "name": "click",
+       "say": "Click three residues into (sele)",
+       "times": 3
+      },
+      {
+       "type": "selection",
+       "name": "sele",
+       "selection": "3evg and resi 61+146+181",
+       "say": "(sele) holds residues 61, 146 and 181"
+      }
+     ],
+     "hints": [
+      "<p>Hover over a letter to see its residue number. The numbers above the strip mark every tenth residue.</p>",
+      "<p>If you click a wrong residue, click it again to take it out.</p>"
+     ],
+     "explain": "<ol><li>Display &gt; Sequence</li><li>Click K61, D146 and K181 in the strip.</li></ol>"
+    },
+    {
+     "id": "named",
+     "title": "Name a selection by typing",
+     "prompt": "<p>Type</p><pre>select tetrad, resi 61+146+181+217</pre><p>PyMOL prints how many atoms it found. Then show the tetrad as sticks from its own row: click <b>S</b> on the <b>(tetrad)</b> row and choose <b>sticks</b>.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "selection",
+       "name": "tetrad",
+       "selection": "3evg and resi 61+146+181+217",
+       "say": "Make a selection called tetrad"
+      },
+      {
+       "type": "rep",
+       "rep": "sticks",
+       "selection": "resi 61+146+181+217",
+       "say": "Show the tetrad as sticks"
+      }
+     ],
+     "hints": [
+      "<p>The selection name comes first, then a comma, then the atoms.</p>"
+     ],
+     "explain": "<pre>select tetrad, resi 61+146+181+217</pre><p>Then S &gt; sticks on the (tetrad) row.</p>",
+     "questions": [
+      {
+       "ask": "<p>How many atoms are in tetrad?</p>",
+       "type": "number",
+       "answer": 35,
+       "tol": 0,
+       "hint": "Read the Selector line in the output."
+      }
+     ]
+    },
+    {
+     "id": "pocket",
+     "title": "Residues around the tetrad",
+     "prompt": "<p>We made the tetrad selection for you. Now select every residue with any atom within 5 &Aring; of it, not counting the tetrad itself, and count the residues:</p><pre>select pocket, byres (3evg within 5 of tetrad) and not tetrad\ncount_atoms pocket and name CA</pre><p>Counting the C-alpha atoms (<code>name CA</code>) counts residues, because each amino acid has exactly one.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "select tetrad, resi 61+146+181+217",
+       "show sticks, tetrad"
+      ]
+     },
+     "checks": [
+      {
+       "type": "selection",
+       "name": "pocket",
+       "selection": "byres (3evg within 5 of tetrad) and not tetrad",
+       "say": "Select the residues around the tetrad as pocket"
+      },
+      {
+       "type": "did",
+       "name": "count_atoms",
+       "say": "Count them with count_atoms"
+      }
+     ],
+     "hints": [
+      "<p>Copy the line exactly, brackets included.</p>"
+     ],
+     "explain": "<pre>select pocket, byres (3evg within 5 of tetrad) and not tetrad\ncount_atoms pocket and name CA</pre>",
+     "questions": [
+      {
+       "ask": "<p>How many residues are in pocket?</p>",
+       "type": "number",
+       "answer": 31,
+       "tol": 0,
+       "hint": "count_atoms pocket and name CA"
+      }
+     ]
+    },
+    {
+     "id": "labels",
+     "title": "Label residues",
+     "prompt": "<p>Label the tetrad from the menu: click <b>L</b> on the <b>(tetrad)</b> row and choose <b>residues</b>. PyMOL writes a label such as LYS-61 at each C-alpha.</p><p>The typed version gives you control over the text: <code>label tetrad and name CA, \"%s%s\" % (resn, resi)</code> writes LYS61 instead. <code>label tetrad</code> with nothing after it clears the labels.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "select tetrad, resi 61+146+181+217",
+       "show sticks, tetrad",
+       "orient tetrad"
+      ]
+     },
+     "checks": [
+      {
+       "type": "label",
+       "selection": "tetrad and name CA",
+       "min": 4,
+       "say": "Label the four tetrad residues"
+      }
+     ],
+     "hints": [
+      "<p>L is the fourth button on the (tetrad) row.</p>"
+     ],
+     "explain": "<p>L &gt; residues on the (tetrad) row, or <code>label tetrad and name CA, \"%s%s\" % (resn, resi)</code></p>"
+    }
+   ]
+  },
+  {
+   "id": "measure",
+   "title": "Distances, angles and dihedrals",
+   "summary": "The Measurement wizard and the distance, angle, dihedral and get_ commands.",
+   "intro": "<p>PyMOL measures with a <b>wizard</b>, a small helper that waits for clicks. <b>Wizard &gt; Measurement</b> opens it in the panel. It asks you to click the first atom, then the second, and draws a yellow dashed line with the distance in &Aring;ngstr&ouml;ms. The wizard's first button switches between Distances, Angles, Dihedrals and Polar Contacts. <b>Done</b> closes it.</p><p>Each measurement becomes an object (measure01, measure02 and so on) with its own row, so you can hide, color or delete it like any other object.</p><p>The commands give exact numbers for exact atoms. <code>distance d1, resi 61 and name NZ, resi 146 and name OD2</code> draws a distance called d1. <code>get_distance</code> prints the number without drawing anything. <code>angle</code> and <code>get_angle</code> take three atoms, and <code>dihedral</code> and <code>get_dihedral</code> take four. A dihedral through C, N, CA, C of one residue and the next is the backbone phi angle you saw in Ramachandran plots.</p><p>A salt bridge is a lysine NZ within about 4 &Aring; of an aspartate or glutamate oxygen. It is a quick test for whether two charged side chains touch.</p>",
+   "exercises": [
+    {
+     "id": "wizard",
+     "title": "Measure with the wizard",
+     "prompt": "<p>We showed the tetrad side chains as sticks. Open <b>Wizard &gt; Measurement</b>. Click any atom of Lys181, then any atom of Glu217. A yellow dashed line appears with its length. Then press <b>Done</b>.</p><p>Labels are on so you can find the residues. Zoom in with the right mouse button if the atoms are small.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show cartoon",
+       "set cartoon_transparency, 0.6",
+       "show sticks, resi 61+146+181+217 and not name N+C+O",
+       "label resi 61+146+181+217 and name CA, \"%s%s\" % (resn, resi)",
+       "orient resi 61+146+181+217"
+      ]
+     },
+     "checks": [
+      {
+       "type": "measure",
+       "kind": "distance",
+       "between": [
+        "resi 181",
+        "resi 217"
+       ],
+       "say": "Measure a distance between Lys181 and Glu217"
+      },
+      {
+       "type": "wizard",
+       "active": false,
+       "say": "Close the wizard with Done"
+      }
+     ],
+     "hints": [
+      "<p>The wizard prompt at the top left of the view says which click it is waiting for.</p>",
+      "<p>Labels sit on the C-alpha atoms. Click a side chain atom near the label.</p>"
+     ],
+     "explain": "<ol><li>Wizard &gt; Measurement</li><li>Click an atom of K181, then one of E217.</li><li>Done</li></ol>",
+     "questions": [
+      {
+       "ask": "<p>What did PyMOL name the measurement object?</p>",
+       "type": "text",
+       "answer": [
+        "measure01"
+       ],
+       "hint": "Look at the new row in the object panel."
+      }
+     ]
+    },
+    {
+     "id": "typed",
+     "title": "Exact distances by command",
+     "prompt": "<p>Is Lys181 in a salt bridge with Glu217? Measure from the lysine NZ to both glutamate oxygens:</p><pre>distance sb1, resi 181 and name NZ, resi 217 and name OE1\ndistance sb2, resi 181 and name NZ, resi 217 and name OE2</pre><p>Then get the exact value of the shorter one with <code>get_distance resi 181 and name NZ, resi 217 and name OE2</code>.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show cartoon",
+       "show sticks, resi 61+146+181+217 and not name N+C+O",
+       "orient resi 181+217"
+      ]
+     },
+     "checks": [
+      {
+       "type": "measure",
+       "kind": "distance",
+       "atoms": [
+        "resi 181 and name NZ",
+        "resi 217 and name OE1"
+       ],
+       "say": "Draw NZ to OE1"
+      },
+      {
+       "type": "measure",
+       "kind": "distance",
+       "atoms": [
+        "resi 181 and name NZ",
+        "resi 217 and name OE2"
+       ],
+       "say": "Draw NZ to OE2"
+      },
+      {
+       "type": "did",
+       "name": "get_distance",
+       "say": "Print an exact distance with get_distance"
+      }
+     ],
+     "hints": [
+      "<p>Atom names in proteins: lysine has NZ at the tip, glutamate has OE1 and OE2.</p>"
+     ],
+     "explain": "<pre>distance sb1, resi 181 and name NZ, resi 217 and name OE1\ndistance sb2, resi 181 and name NZ, resi 217 and name OE2\nget_distance resi 181 and name NZ, resi 217 and name OE2</pre>",
+     "questions": [
+      {
+       "ask": "<p>What is the NZ to OE2 distance, in &Aring; to two decimals?</p>",
+       "type": "number",
+       "answer": 3.46,
+       "tol": 0.006,
+       "hint": "get_distance prints it with three decimals."
+      },
+      {
+       "ask": "<p>Do Lys181 and Glu217 form a salt bridge (an N to O distance under 4 &Aring;)?</p>",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": "Yes",
+       "hint": "Compare the shorter distance with 4."
+      }
+     ]
+    },
+    {
+     "id": "angles",
+     "title": "An angle and a dihedral",
+     "prompt": "<p>Measure the backbone at Asp146. The N, CA, C angle of one residue is set by its chemistry. The phi dihedral (C of residue 145, then N, CA, C of 146) is set by the fold.</p><pre>angle a146, resi 146 and name N, resi 146 and name CA, resi 146 and name C\nget_dihedral resi 145 and name C, resi 146 and name N, resi 146 and name CA, resi 146 and name C</pre>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show cartoon",
+       "show sticks, resi 145-147",
+       "orient resi 146"
+      ]
+     },
+     "checks": [
+      {
+       "type": "measure",
+       "kind": "angle",
+       "atoms": [
+        "resi 146 and name N",
+        "resi 146 and name CA",
+        "resi 146 and name C"
+       ],
+       "say": "Draw the N, CA, C angle of Asp146"
+      },
+      {
+       "type": "did",
+       "name": "get_dihedral",
+       "say": "Print the phi dihedral with get_dihedral"
+      }
+     ],
+     "hints": [
+      "<p>The angle command takes a name, then three atoms. get_dihedral takes four atoms and no name.</p>"
+     ],
+     "explain": "<pre>angle a146, resi 146 and name N, resi 146 and name CA, resi 146 and name C\nget_dihedral resi 145 and name C, resi 146 and name N, resi 146 and name CA, resi 146 and name C</pre>",
+     "questions": [
+      {
+       "ask": "<p>What is the N, CA, C angle, in degrees to the nearest whole number?</p>",
+       "type": "number",
+       "answer": 111,
+       "tol": 0.5,
+       "hint": "Read the angle label, or use get_angle."
+      },
+      {
+       "ask": "<p>What is phi for Asp146, in degrees to the nearest whole number?</p>",
+       "type": "number",
+       "answer": -120,
+       "tol": 0.5,
+       "hint": "get_dihedral prints it. Keep the minus sign."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polar",
+   "title": "Polar contacts",
+   "summary": "Find hydrogen bonds with A > find > polar contacts or distance mode=2.",
+   "intro": "<p>PyMOL finds likely hydrogen bonds for you. It looks for donor and acceptor atoms (nitrogens and oxygens) close enough together and at a sensible angle, and draws each pair as a dashed line. PyMOL calls these <b>polar contacts</b> rather than hydrogen bonds, because a crystal structure has no hydrogens to prove it.</p><p>The menu route is <b>A &gt; find &gt; polar contacts</b> on an object or selection row. The submenu chooses which pairs: <b>within selection</b> finds every contact inside it, <b>to other atoms in object</b> finds contacts from the selection to the rest of the protein. The menu makes an object called <i>name</i>_polar_conts.</p><p>The command is <code>distance</code> with <code>mode=2</code>: <code>distance hb, resi 61, 3evg, mode=2</code> finds the polar contacts between residue 61 and the rest of 3evg. With the default settings, a contact needs a donor to acceptor distance of 3.6 &Aring; or less.</p>",
+   "exercises": [
+    {
+     "id": "menu",
+     "title": "Polar contacts from the A menu",
+     "prompt": "<p>Click <b>A</b> on the <b>3evg</b> row and choose <b>find &gt; polar contacts &gt; within selection</b>. PyMOL draws every polar contact in the protein. Most of them hold the helices and strands together.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "polar",
+       "min": 200,
+       "say": "Find the polar contacts in 3evg"
+      },
+      {
+       "type": "object",
+       "name": "3evg_polar_conts",
+       "say": "PyMOL makes an object called 3evg_polar_conts"
+      }
+     ],
+     "hints": [
+      "<p>A is the first button on the 3evg row. find is about halfway down.</p>"
+     ],
+     "explain": "<p>A &gt; find &gt; polar contacts &gt; within selection</p>",
+     "questions": [
+      {
+       "ask": "<p>Most dashes run between which atoms?</p>",
+       "type": "choice",
+       "options": [
+        "Backbone N and O atoms of helices and strands",
+        "Side chains and water",
+        "Carbon atoms"
+       ],
+       "answer": "Backbone N and O atoms of helices and strands",
+       "hint": "Look along a helix. The dashes run parallel to its axis."
+      }
+     ]
+    },
+    {
+     "id": "tetrad",
+     "title": "Contacts made by one residue",
+     "prompt": "<p>Find the polar contacts that Lys61 makes with the rest of the protein, and the ones Glu217 makes:</p><pre>distance hb61, resi 61, 3evg, mode=2\ndistance hb217, resi 217, 3evg, mode=2</pre><p>Count the dashes in each object. Hiding one of the two rows makes counting easier.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show cartoon",
+       "set cartoon_transparency, 0.6",
+       "show sticks, resi 61+146+181+217",
+       "orient resi 61+146+181+217"
+      ]
+     },
+     "checks": [
+      {
+       "type": "measure",
+       "kind": "distance",
+       "name": "hb61",
+       "mode": 2,
+       "say": "Find the polar contacts of residue 61 as hb61"
+      },
+      {
+       "type": "measure",
+       "kind": "distance",
+       "name": "hb217",
+       "mode": 2,
+       "say": "Find the polar contacts of residue 217 as hb217"
+      }
+     ],
+     "hints": [
+      "<p>mode=2 goes at the end of the distance command, after a comma.</p>"
+     ],
+     "explain": "<pre>distance hb61, resi 61, 3evg, mode=2\ndistance hb217, resi 217, 3evg, mode=2</pre>",
+     "questions": [
+      {
+       "ask": "<p>How many polar contacts does Lys61 make?</p>",
+       "type": "number",
+       "answer": 4,
+       "tol": 0,
+       "hint": "Count the dashes in hb61. Some are short, so zoom in."
+      },
+      {
+       "ask": "<p>How many polar contacts does Glu217 make?</p>",
+       "type": "number",
+       "answer": 4,
+       "tol": 0,
+       "hint": "Count the dashes in hb217."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interface",
+   "title": "Look at a binder interface",
+   "summary": "Put the skills together on IL-15 and its designed binder: surface, interface residues, contacts.",
+   "intro": "<p>Design 24 is one of the RFD4-Proteina binders against bat IL-15 Face A, the face BindCraft also preferred. Chain A is IL-15 (residues 17 to 133) and chain B is the 83 residue binder. We aimed the design at Face A by naming hotspot residues: 43, 58, 62 to 66, 88, 104 and 106.</p><p>Three questions matter when you look at any designed binder. Where does it sit on the target? Which target residues does it touch, and are they the ones we asked for? What holds it there? PyMOL answers all three with commands you already know.</p><p>A standard picture puts the target as a surface (the shape the binder sees) and the binder as a cartoon. The interface is usually defined as the residues with any atom within 4 or 5 &Aring; of the other chain: <code>byres (chain A within 4 of chain B)</code>.</p>",
+   "exercises": [
+    {
+     "id": "figure",
+     "title": "Surface and cartoon",
+     "prompt": "<p>Build the standard binder picture:</p><pre>hide everything\nshow surface, chain A\nshow cartoon, chain B\nutil.cbc</pre><p><code>util.cbc</code> colors by chain, the same as <b>C &gt; by chain &gt; by chain</b>. Rotate until you see where the binder sits on IL-15.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "rep",
+       "rep": "surface",
+       "selection": "il15_design24 and chain A",
+       "only": true,
+       "say": "IL-15 (chain A) as a surface only"
+      },
+      {
+       "type": "rep",
+       "rep": "cartoon",
+       "selection": "il15_design24 and chain B and polymer",
+       "only": true,
+       "say": "The binder (chain B) as a cartoon only"
+      },
+      {
+       "type": "chainColors",
+       "selection": "il15_design24",
+       "say": "Color by chain"
+      }
+     ],
+     "hints": [
+      "<p>If the binder disappears, it may be hidden behind the surface. Rotate.</p>"
+     ],
+     "explain": "<pre>hide everything\nshow surface, chain A\nshow cartoon, chain B\nutil.cbc</pre>"
+    },
+    {
+     "id": "residues",
+     "title": "Which IL-15 residues does it touch?",
+     "prompt": "<p>Select the IL-15 residues at the interface and color them so they show on the surface:</p><pre>select interface, byres (chain A within 4 of chain B)\ncolor yellow, interface\ncount_atoms interface and name CA</pre><p>Then check the hotspots. <code>count_atoms interface and resi 43+58+62-66+88+104+106 and name CA</code> counts how many of the ten Face A hotspots ended up in the interface.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show surface, chain A",
+       "show cartoon, chain B",
+       "util.cbc"
+      ]
+     },
+     "checks": [
+      {
+       "type": "selection",
+       "name": "interface",
+       "selection": "byres (il15_design24 and chain A within 4 of il15_design24 and chain B)",
+       "say": "Select the interface residues of chain A"
+      },
+      {
+       "type": "color",
+       "color": "yellow",
+       "selection": "interface",
+       "say": "Color them yellow"
+      },
+      {
+       "type": "did",
+       "name": "count_atoms",
+       "say": "Count them",
+       "times": 2
+      }
+     ],
+     "hints": [
+      "<p>In a resi list, 62-66 means 62 to 66.</p>"
+     ],
+     "explain": "<pre>select interface, byres (chain A within 4 of chain B)\ncolor yellow, interface\ncount_atoms interface and name CA\ncount_atoms interface and resi 43+58+62-66+88+104+106 and name CA</pre>",
+     "questions": [
+      {
+       "ask": "<p>How many IL-15 residues are in the interface?</p>",
+       "type": "number",
+       "answer": 19,
+       "tol": 0,
+       "hint": "count_atoms interface and name CA"
+      },
+      {
+       "ask": "<p>How many of the ten Face A hotspots are in the interface?</p>",
+       "type": "number",
+       "answer": 9,
+       "tol": 0,
+       "hint": "The second count_atoms line."
+      },
+      {
+       "ask": "<p>Did the binder land on the face we aimed it at?</p>",
+       "type": "choice",
+       "options": [
+        "Yes, it covers Face A",
+        "No, it binds somewhere else"
+       ],
+       "answer": "Yes, it covers Face A",
+       "hint": "Compare the hotspot count with ten."
+      }
+     ]
+    },
+    {
+     "id": "contacts",
+     "title": "What holds it there?",
+     "prompt": "<p>Find the polar contacts between the two chains. Use the menu this time: on the <b>il15_design24</b> row, click <b>A &gt; find &gt; polar contacts &gt; between chains</b>. Or type <code>distance ifc, chain A, chain B, mode=2</code>. Show the side chains at the interface as sticks so you can see which atoms the dashes join: <code>show sticks, byres (chain A within 4 of chain B) or byres (chain B within 4 of chain A)</code>.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show cartoon",
+       "util.cbc",
+       "orient chain B"
+      ]
+     },
+     "checks": [
+      {
+       "type": "polar",
+       "min": 5,
+       "between": [
+        "il15_design24 and chain A",
+        "il15_design24 and chain B"
+       ],
+       "say": "Find the polar contacts between chain A and chain B"
+      }
+     ],
+     "hints": [
+      "<p>Only pairs with one atom in each chain count here. \"within selection\" on the whole object finds the contacts inside each chain too.</p>"
+     ],
+     "explain": "<pre>distance ifc, chain A, chain B, mode=2\nshow sticks, byres (chain A within 4 of chain B) or byres (chain B within 4 of chain A)</pre>",
+     "questions": [
+      {
+       "ask": "<p>How many polar contacts cross the interface?</p>",
+       "type": "number",
+       "answer": 10,
+       "tol": 0,
+       "hint": "Count the dashes, or look at how many dashes the new object holds."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "align",
+   "title": "Align and compare structures",
+   "summary": "align and super, RMSD, and why what you align on changes the number.",
+   "intro": "<p>To compare two structures, PyMOL first lays one on top of the other. <code>align mobile, target</code> lines up the sequences, pairs the matching atoms, and moves the mobile object to fit the target as closely as it can. It then reports the <b>RMSD</b> (root mean square deviation), the average distance between paired atoms after the fit, in &Aring;. Under 1 &Aring; means the structures are nearly the same. Over 3 or 4 &Aring; means something differs.</p><p>align does not use every atom. It runs five cycles, and each cycle throws out the atom pairs that fit worst, so the RMSD it reports is for the atoms that remain. The output lists each cycle and the final count, for example <code>RMSD = 0.469 (529 to 529 atoms)</code>. <code>super</code> works the same way but pairs atoms by structure instead of by sequence, so it can compare proteins with unrelated sequences.</p><p>Here we check a design the way the RFD4 and BindCraft pipelines do. We fold the design sequence again with AlphaFold2 and align the prediction to the design. If the binder refolds into the shape we designed, that is a good sign. In the menus this is <b>A &gt; align &gt; to molecule</b>.</p><p>Most important: <b>the RMSD depends on what you align on</b>. Align the whole complex and you get one number, align one chain and you get another. Always say what you aligned.</p>",
+   "exercises": [
+    {
+     "id": "menu",
+     "title": "Align from the A menu",
+     "prompt": "<p>We loaded design 24 and its AlphaFold2 refold. On the <b>il15_design24_af2</b> row, click <b>A &gt; align &gt; to molecule (*/CA) &gt; il15_design24</b>. Read the output: the cycles of rejected atoms, then the final RMSD.</p><p>The (*/CA) in the menu means it aligns on C-alpha atoms only, one per residue.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb",
+       "il15_design24_af2.pdb"
+      ],
+      "run": [
+       "util.cbc"
+      ]
+     },
+     "checks": [
+      {
+       "type": "aligned",
+       "kind": "align",
+       "mobileFile": "il15_design24_af2.pdb",
+       "targetFile": "il15_design24.pdb",
+       "via": "menu",
+       "say": "Align the AF2 model onto the design from the A menu"
+      }
+     ],
+     "hints": [
+      "<p>Use the A button on the il15_design24_af2 row, not the design row. The object you click is the one that moves.</p>"
+     ],
+     "explain": "<p>A &gt; align &gt; to molecule (*/CA) &gt; il15_design24 on the il15_design24_af2 row</p>",
+     "questions": [
+      {
+       "ask": "<p>What RMSD did PyMOL report, in &Aring; to one decimal?</p>",
+       "type": "number",
+       "answer": 12.9,
+       "tol": 0.05,
+       "hint": "The last Executive: RMSD line."
+      },
+      {
+       "ask": "<p>How many C-alpha pairs were left after the five cycles?</p>",
+       "type": "number",
+       "answer": 186,
+       "tol": 0,
+       "hint": "The numbers in brackets after the RMSD."
+      }
+     ]
+    },
+    {
+     "id": "chains",
+     "title": "Align one chain at a time",
+     "prompt": "<p>A 12.9 &Aring; RMSD says the two structures differ, but not where. Align on each chain separately:</p><pre>align il15_design24_af2 and chain B, il15_design24 and chain B\nalign il15_design24_af2 and chain A, il15_design24 and chain A</pre><p>After the first command the binders overlap. Look at where the two IL-15 chains sit.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb",
+       "il15_design24_af2.pdb"
+      ],
+      "run": [
+       "util.cbc"
+      ]
+     },
+     "checks": [
+      {
+       "type": "aligned",
+       "kind": "align",
+       "mobileFile": "il15_design24_af2.pdb",
+       "targetFile": "il15_design24.pdb",
+       "maxRmsd": 1,
+       "say": "Align on chain B, the binder"
+      },
+      {
+       "type": "aligned",
+       "kind": "align",
+       "mobileFile": "il15_design24_af2.pdb",
+       "targetFile": "il15_design24.pdb",
+       "minRmsd": 5,
+       "say": "Align on chain A, IL-15"
+      }
+     ],
+     "hints": [
+      "<p>Both selections need the object name and the chain, joined with and.</p>"
+     ],
+     "explain": "<pre>align il15_design24_af2 and chain B, il15_design24 and chain B\nalign il15_design24_af2 and chain A, il15_design24 and chain A</pre>",
+     "questions": [
+      {
+       "ask": "<p>RMSD aligning on chain B (the binder), to two decimals?</p>",
+       "type": "number",
+       "answer": 0.47,
+       "tol": 0.006,
+       "hint": "The RMSD line after the first command."
+      },
+      {
+       "ask": "<p>RMSD aligning on chain A (IL-15), to one decimal?</p>",
+       "type": "number",
+       "answer": 10.6,
+       "tol": 0.05,
+       "hint": "The RMSD line after the second command."
+      },
+      {
+       "ask": "<p>What does this tell you?</p>",
+       "type": "choice",
+       "options": [
+        "The binder refolds as designed, but AlphaFold2 cannot fold IL-15 from one sequence",
+        "The binder is misfolded",
+        "The two chains are both wrong"
+       ],
+       "answer": "The binder refolds as designed, but AlphaFold2 cannot fold IL-15 from one sequence",
+       "hint": "Which chain matches, and which pLDDT was low in lesson 4?"
+      }
+     ]
+    },
+    {
+     "id": "compare",
+     "title": "A good design and a poor one",
+     "prompt": "<p>Design 13 came from the same run. Compare both designs with their refolds using <code>super</code> on the binder chain:</p><pre>super il15_design24_af2 and chain B, il15_design24 and chain B\nsuper il15_design13_af2 and chain B, il15_design13 and chain B</pre>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb",
+       "il15_design24_af2.pdb",
+       "il15_design13.pdb",
+       "il15_design13_af2.pdb"
+      ],
+      "run": [
+       "util.cbc"
+      ]
+     },
+     "checks": [
+      {
+       "type": "aligned",
+       "kind": "super",
+       "mobileFile": "il15_design24_af2.pdb",
+       "targetFile": "il15_design24.pdb",
+       "say": "super design 24 refold onto design 24"
+      },
+      {
+       "type": "aligned",
+       "kind": "super",
+       "mobileFile": "il15_design13_af2.pdb",
+       "targetFile": "il15_design13.pdb",
+       "say": "super design 13 refold onto design 13"
+      }
+     ],
+     "hints": [
+      "<p>Use disable and enable to look at one pair at a time.</p>"
+     ],
+     "explain": "<pre>super il15_design24_af2 and chain B, il15_design24 and chain B\nsuper il15_design13_af2 and chain B, il15_design13 and chain B</pre>",
+     "questions": [
+      {
+       "ask": "<p>RMSD for the design 13 binder, to one decimal?</p>",
+       "type": "number",
+       "answer": 10.9,
+       "tol": 0.05,
+       "hint": "The RMSD line after the second command."
+      },
+      {
+       "ask": "<p>Which binder refolds the way it was designed?</p>",
+       "type": "choice",
+       "options": [
+        "Design 24",
+        "Design 13",
+        "Both",
+        "Neither"
+       ],
+       "answer": "Design 24",
+       "hint": "The smaller RMSD."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "title": "Make figures",
+   "summary": "White backgrounds, ray tracing, image size and resolution, transparent PNGs, and scenes.",
+   "intro": "<p>A figure for a paper or a slide needs three things the screen view does not: a size in pixels, a resolution, and ray tracing. <code>png figure.png, width=1200, height=900, dpi=300, ray=1</code> does all three. <code>ray=1</code> turns on PyMOL's ray tracer, which adds shadows and smooth edges. Expect it to take a few seconds on a real computer.</p><p>Width in pixels divided by dpi gives the printed width in inches, so 1200 pixels at 300 dpi prints 4 inches wide. Journals usually ask for 300 dpi.</p><p>Slides look best with a transparent background. <code>set ray_opaque_background, 0</code> before <code>png</code> leaves the background out of the image. The menu route is <b>File &gt; Export Image As &gt; PNG...</b>, which asks for the same numbers.</p><p>A <b>scene</b> stores the view, colors and representations under a name. <code>scene F1, store</code> saves one and <code>scene F1</code> brings it back. <code>get_view</code> prints the camera as 18 numbers you can paste into a script with <code>set_view</code>, so you can make the same picture again later.</p>",
+   "exercises": [
+    {
+     "id": "png",
+     "title": "A publication image by command",
+     "prompt": "<p>We set up the binder picture from lesson 8. Make a 300 dpi, ray traced image on a white background:</p><pre>bg_color white\npng binder_fig.png, width=1200, height=900, dpi=300, ray=1</pre><p>The file appears in the strip under the PyMOL window. Click it to download it.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show surface, chain A",
+       "show cartoon, chain B",
+       "util.cbc",
+       "orient chain B"
+      ]
+     },
+     "checks": [
+      {
+       "type": "background",
+       "color": "white",
+       "say": "White background"
+      },
+      {
+       "type": "image",
+       "minWidth": 1200,
+       "dpi": 300,
+       "ray": true,
+       "via": "cmd",
+       "say": "Save a ray traced PNG, 1200 pixels wide at 300 dpi"
+      }
+     ],
+     "hints": [
+      "<p>All the png options go on one line, separated by commas.</p>"
+     ],
+     "explain": "<pre>bg_color white\npng binder_fig.png, width=1200, height=900, dpi=300, ray=1</pre>"
+    },
+    {
+     "id": "transparent",
+     "title": "A transparent PNG from the menu",
+     "prompt": "<p>Turn off the opaque background with <code>set ray_opaque_background, 0</code>. Then use the menu: <b>File &gt; Export Image As &gt; PNG...</b>, keep 1200 by 900 at 300 dpi, tick <b>Ray trace</b>, and save.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ],
+      "run": [
+       "hide everything",
+       "show surface, chain A",
+       "show cartoon, chain B",
+       "util.cbc",
+       "orient chain B"
+      ]
+     },
+     "checks": [
+      {
+       "type": "setting",
+       "name": "ray_opaque_background",
+       "value": 0,
+       "say": "Turn off the opaque background"
+      },
+      {
+       "type": "image",
+       "transparent": true,
+       "ray": true,
+       "via": "menu",
+       "say": "Save a transparent PNG from the File menu"
+      }
+     ],
+     "hints": [
+      "<p>The setting has to come first. It changes how the next image is written.</p>"
+     ],
+     "explain": "<ol><li><code>set ray_opaque_background, 0</code></li><li>File &gt; Export Image As &gt; PNG..., tick Ray trace, Save.</li></ol>"
+    },
+    {
+     "id": "scenes",
+     "title": "Save a view and come back to it",
+     "prompt": "<p>Turn the molecule to a view you like and store it: <code>scene F1, store</code>. Then print the camera with <code>get_view</code>. Rotate the molecule away, and bring the view back with <code>scene F1</code>.</p>",
+     "setup": {
+      "load": [
+       "il15_design24.pdb"
+      ],
+      "run": [
+       "util.cbc"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "name": "scene",
+       "with": {
+        "key": "F1",
+        "action": "store"
+       },
+       "say": "Store scene F1"
+      },
+      {
+       "type": "did",
+       "name": "get_view",
+       "say": "Print the view with get_view"
+      },
+      {
+       "type": "did",
+       "name": "scene",
+       "with": {
+        "key": "F1",
+        "action": "recall"
+       },
+       "say": "Recall scene F1"
+      }
+     ],
+     "hints": [
+      "<p>scene F1 with nothing after it means recall.</p>"
+     ],
+     "explain": "<pre>scene F1, store\nget_view\nscene F1</pre>"
+    }
+   ]
+  },
+  {
+   "id": "scripts",
+   "title": "Scripts and logs",
+   "summary": "Save your commands in a .pml file, run a script, and repeat a figure exactly.",
+   "intro": "<p>Because every PyMOL action is a command, a list of commands in a text file rebuilds a figure exactly. PyMOL calls these files <b>.pml</b> scripts. You run one with <code>@file.pml</code> at the prompt, or <code>run file.pml</code>, or <b>File &gt; Run Script...</b>. Comments start with <code>#</code>.</p><p>The easy way to write a script is to let PyMOL write it. <code>log_open mywork.pml</code> starts recording every command you type to that file, and <code>log_close</code> stops. Open the log later in a text editor, delete the false starts, and you have a script.</p><p>Scripts are how we make figures we can stand behind. Months later, when a reviewer asks how a figure was made, the script answers. It is the same reason we save the commands for a GROMACS run.</p>",
+   "exercises": [
+    {
+     "id": "run",
+     "title": "Run a script",
+     "prompt": "<p>The working folder has a script called <span class=\"mono\">interface_figure.pml</span>. Run it with</p><pre>@interface_figure.pml</pre><p>PyMOL prints each line as it runs it. Scroll the output to read the script, then compare the picture with the one you built by hand in lesson 8.</p>",
+     "setup": {},
+     "checks": [
+      {
+       "type": "did",
+       "name": "runScript",
+       "say": "Run interface_figure.pml"
+      },
+      {
+       "type": "object",
+       "file": "il15_design24.pdb",
+       "say": "The script loads the design"
+      },
+      {
+       "type": "selection",
+       "name": "interface",
+       "say": "The script makes the interface selection"
+      }
+     ],
+     "hints": [
+      "<p>No space after the @.</p>"
+     ],
+     "explain": "<pre>@interface_figure.pml</pre>",
+     "questions": [
+      {
+       "ask": "<p>What color does the script give the interface residues?</p>",
+       "type": "text",
+       "answer": [
+        "slate"
+       ],
+       "hint": "Find the color line that names interface."
+      }
+     ]
+    },
+    {
+     "id": "log",
+     "title": "Record your own script",
+     "prompt": "<p>Start a log, make a small figure, and close the log:</p><pre>log_open mywork.pml\nhide everything\nshow cartoon\nspectrum count, rainbow, name CA\nlog_close</pre><p><code>spectrum count</code> colors from the first residue (blue) to the last (red), which shows the direction of the chain. Then download <span class=\"mono\">mywork.pml</span> from the strip under the window and open it in a text editor.</p>",
+     "setup": {
+      "load": [
+       "3evg.pdb"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "name": "log_open",
+       "say": "Open a log called mywork.pml",
+       "with": {
+        "file": "mywork.pml"
+       }
+      },
+      {
+       "type": "file",
+       "name": "mywork.pml",
+       "minLines": 3,
+       "say": "Record at least three commands and close the log"
+      }
+     ],
+     "hints": [
+      "<p>The log only records what you type after log_open.</p>"
+     ],
+     "explain": "<pre>log_open mywork.pml\nhide everything\nshow cartoon\nspectrum count, rainbow, name CA\nlog_close</pre>"
+    }
+   ]
+  }
+ ]
+}

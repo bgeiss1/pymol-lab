@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyMOL Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"></header>
+<main class="page">
+  <section class="intro">
+    <h1 id="title"></h1>
+    <div class="prose" id="intro"></div>
+  </section>
+  <section>
+    <ol class="lesson-list" id="lessons"></ol>
+  </section>
+  <section class="card">
+    <h2>The files</h2>
+    <div class="prose" id="files-intro"></div>
+    <table class="grid small files-table" id="files"></table>
+  </section>
+  <section class="card">
+    <h2>Getting real PyMOL</h2>
+    <div class="prose" id="install"></div>
+  </section>
+  <p class="small muted"><button type="button" class="linkish" id="clear">Clear my progress in this browser</button></p>
+</main>
+<footer class="foot"><p>This is a practice copy of open-source PyMOL 3 that runs in your browser. Nothing you do is sent anywhere, and your progress is saved in this browser only. PyMOL is a trademark of Schrodinger, LLC. Open-source PyMOL is maintained at github.com/schrodinger/pymol-open-source. This site is not part of PyMOL.</p></footer>
+<script type="module">
+import { $, esc, loadLessons, header, progress, doneCount } from './js/site.js';
+const site = await loadLessons();
+header(site);
+$('title').textContent = site.title;
+$('intro').innerHTML = site.intro;
+$('files-intro').innerHTML = site.filesIntro;
+$('install').innerHTML = site.install;
+const draw = () => {
+  $('lessons').innerHTML = site.lessons.map((l, i) => {
+    const n = doneCount(l), all = l.exercises.length;
+    return `<li class="lesson-card${n === all && all ? ' done' : ''}"><a href="lesson.html?l=${esc(l.id)}">
+      <span class="num">${i + 1}</span>
+      <span class="body"><b>${esc(l.title)}</b><span class="muted">${l.summary}</span></span>
+      <span class="count">${n}/${all}</span></a></li>`;
+  }).join('');
+};
+draw();
+$('files').innerHTML = '<tr><th>File</th><th>What it is</th><th>Size</th></tr>' + site.files.map(f =>
+  `<tr><td><a class="mono dl" href="data/files/${esc(f.name)}" download>${esc(f.name)}</a></td><td>${f.about}</td><td class="mono">${esc(f.size)}</td></tr>`).join('');
+$('clear').onclick = () => { if (confirm('Forget every exercise you finished, in this browser?')) { progress.clear(); draw(); header(site); } };
+</script>
+</body>
+</html>

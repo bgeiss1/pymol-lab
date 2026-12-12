@@ -1,0 +1,125 @@
+/* The practice PyMOL window. It copies the look of open-source PyMOL 3 (a light Qt window with
+   the dark internal panel beside a black 3D view) so students recognise it later, while the page
+   around it keeps the CSU style. */
+.pm-root { position: relative; }
+.pm-window { position: relative; display: flex; flex-direction: column; background: #ececec; border: 1px solid #8f8f8f; border-radius: 10px; overflow: hidden; height: min(84vh, 900px); min-height: 600px; font: 13px/1.35 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18); }
+.pm-window :where(button, input, select) { font: 12px -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; }
+.pm-window pre, .pm-output, .pm-cmd input, .pm-seq, .pm-mouse { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.pm-window [hidden] { display: none !important; }
+
+.pm-title { flex: none; display: flex; align-items: center; gap: 10px; height: 26px; padding: 0 10px; background: linear-gradient(#e9e9e9, #d3d3d3); border-bottom: 1px solid #b0b0b0; font-weight: 600; font-size: 12px; justify-content: center; position: relative; }
+.pm-dots { position: absolute; left: 10px; display: flex; gap: 6px; }
+.pm-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; border: 1px solid rgba(0, 0, 0, 0.15); }
+.pm-dots i:nth-child(2) { background: #febc2e; }
+.pm-dots i:nth-child(3) { background: #28c840; }
+
+.pm-menubar { flex: none; display: flex; flex-wrap: wrap; background: #f4f4f4; border-bottom: 1px solid #c6c6c6; padding: 0 4px; }
+.pm-menubar > button { border: 0; background: none; padding: 3px 9px; cursor: default; border-radius: 3px; }
+.pm-menubar > button:hover, .pm-menubar > button:focus-visible { background: #3875d7; color: #fff; outline: none; }
+
+.pm-top { flex: none; display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 5px 6px; border-bottom: 1px solid #c6c6c6; }
+.pm-console { display: flex; flex-direction: column; min-width: 0; }
+.pm-output { height: 118px; overflow-y: auto; background: #fff; border: 1px solid #b8b8b8; padding: 2px 5px; font-size: 12px; line-height: 1.32; white-space: pre-wrap; word-break: break-word; user-select: text; }
+.pm-line.cmd { color: #111; }
+.pm-line.note { color: #5b4a00; background: #fff8d6; }
+.pm-cmd { display: flex; align-items: center; gap: 4px; margin-top: 4px; background: #fff; border: 1px solid #9a9a9a; border-radius: 2px; padding: 1px 4px; }
+.pm-cmd span { font-weight: 600; font-size: 12px; }
+.pm-cmd input { flex: 1; border: 0; outline: none; font-size: 13px; padding: 2px 0; background: transparent; }
+.pm-cmd:focus-within { border-color: #3875d7; box-shadow: 0 0 0 2px rgba(56, 117, 215, 0.25); }
+.pm-buttons { display: flex; flex-direction: column; gap: 3px; }
+.pm-brow { display: flex; gap: 2px; }
+.pm-btn { background: linear-gradient(#fdfdfd, #e3e3e3); border: 1px solid #9a9a9a; border-radius: 4px; padding: 2px 7px; cursor: pointer; white-space: nowrap; }
+.pm-btn:hover { background: #fff; }
+.pm-btn.primary { border-color: #2f62b8; background: linear-gradient(#5b95ea, #2f6fd6); color: #fff; }
+
+.pm-main { flex: 1; display: grid; grid-template-columns: 1fr 236px; min-height: 0; background: #000; }
+.pm-viewport { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pm-3d { position: relative; flex: 1; min-height: 0; }
+.pm-3d.raying::after { content: "Ray tracing..."; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgba(0, 0, 0, 0.35); font-size: 14px; }
+.pm-prompt { position: absolute; left: 8px; top: 6px; color: #fff; font: 13px Menlo, Consolas, monospace; pointer-events: none; text-shadow: 0 0 3px #000; z-index: 5; }
+.pm-seq { flex: none; max-height: 132px; overflow: auto; background: #000; color: #ccc; border-bottom: 1px solid #333; padding: 4px 6px 2px; font-size: 12px; white-space: nowrap; }
+.pm-sline { display: flex; align-items: flex-end; padding-top: 12px; }
+.pm-sobj { color: #fff; margin-right: 8px; font-weight: 600; }
+.pm-schain { color: #8fb4ff; margin: 0 3px; }
+.pm-sres { position: relative; cursor: pointer; padding: 0 0.5px; color: #e6e6e6; }
+.pm-sres.het { color: #ffd27a; margin: 0 3px; }
+.pm-sres.tick::before { content: attr(data-num); position: absolute; left: 0; top: -12px; font-size: 10px; color: #9a9a9a; }
+.pm-sres:hover { background: #3a3a3a; }
+.pm-sres.on { background: #ff4dff; color: #000; }
+
+.pm-panel { display: flex; flex-direction: column; background: #1c1c1c; color: #e8e8e8; border-left: 1px solid #333; min-height: 0; }
+.pm-objects { flex: 1; overflow-y: auto; padding: 3px 3px 6px; }
+.pm-row { display: grid; grid-template-columns: 1fr repeat(5, 19px); gap: 1px; margin-bottom: 1px; }
+.pm-name { text-align: left; background: #3b3b3b; border: 0; color: #fff; padding: 2px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; border-radius: 1px; }
+.pm-row.off .pm-name { background: #262626; color: #8c8c8c; }
+.pm-row.all .pm-name { cursor: default; }
+.pm-row.sele .pm-name { color: #ff9cff; }
+.pm-row.dist .pm-name { color: #ffeb6b; }
+.pm-asc { border: 0; background: #3b3b3b; color: #fff; padding: 0; font-weight: 700; cursor: pointer; border-radius: 1px; }
+.pm-asc:hover, .pm-name:hover { background: #575757; }
+.pm-asc:disabled { opacity: 0.3; cursor: default; }
+.pm-A { color: #fff; }
+.pm-S { color: #9eff9e; }
+.pm-H { color: #ff9e9e; }
+.pm-L { color: #9ecbff; }
+.pm-C { color: #ffd27a; }
+.pm-wizard { flex: none; background: #2a2a2a; border-top: 1px solid #444; padding: 4px; display: flex; flex-direction: column; gap: 2px; }
+.pm-wtitle { color: #fff; font-weight: 700; padding: 2px 4px; background: #3c3c64; }
+.pm-wbtn { background: #4a4a4a; color: #fff; border: 0; text-align: left; padding: 3px 6px; cursor: pointer; }
+.pm-wbtn.menu { background: #5a4a2a; }
+.pm-wbtn.menu::after { content: " ▾"; }
+.pm-wbtn:hover { background: #666; }
+.pm-mouse { flex: none; border-top: 1px solid #444; padding: 3px 6px 5px; font-size: 10.5px; color: #cfcfcf; }
+.pm-mouse pre { margin: 2px 0; font-size: 10.5px; line-height: 1.25; color: #bdbdbd; }
+.pm-mm b { color: #fff; font-weight: 600; }
+.pm-selmode { display: block; width: 100%; text-align: left; background: none; border: 0; color: #cfcfcf; padding: 1px 0; cursor: pointer; font-size: 11px !important; }
+.pm-selmode b { color: #fff; }
+.pm-selmode:hover { color: #fff; text-decoration: underline; }
+.pm-state { color: #9a9a9a; }
+
+.pm-files { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 4px 8px; background: #f4f4f4; border-top: 1px solid #c6c6c6; font-size: 12px; min-height: 28px; }
+.pm-files code { font-size: 11px; }
+.pm-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1px solid #b8b8b8; border-radius: 10px; background: #fff; color: #1e4d2b; text-decoration: none; font-size: 12px; }
+.pm-chip[href]:hover { border-color: #1e4d2b; }
+.pm-thumb { height: 18px; width: auto; border: 1px solid #ccc; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
+
+/* popup menus live on the page body so they can spill past the window edge */
+.pm-menu { position: absolute; z-index: 100000; display: flex; flex-direction: column; min-width: 150px; max-height: 80vh; overflow-y: auto; background: #f3f3f3; border: 1px solid #7a7a7a; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); padding: 3px 0; font: 12px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.pm-mi { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 4px; border: 0; background: none; text-align: left; padding: 3px 12px 3px 6px; cursor: default; font: inherit; color: #000; white-space: nowrap; }
+.pm-mi:hover, .pm-mi:focus-visible { background: #3875d7; color: #fff; outline: none; }
+
+.pm-tick { font-size: 10px; }
+.pm-arrow { font-size: 10px; }
+.pm-mtitle { padding: 2px 10px 3px; font-weight: 700; color: #333; border-bottom: 1px solid #ccc; margin-bottom: 2px; }
+.pm-sep { border-top: 1px solid #c8c8c8; margin: 3px 0; }
+/* the object panel's menus are drawn by PyMOL itself, dark, so its colored labels read well */
+.pm-menu.dark { background: #1f1f1f; border-color: #555; }
+.pm-menu.dark .pm-mi { color: #eee; }
+.pm-menu.dark .pm-mi:hover { background: #4a4a4a; color: #fff; }
+.pm-menu.dark .pm-mtitle { color: #fff; border-bottom-color: #444; background: #2c2c48; }
+.pm-menu.dark .pm-sep { border-top-color: #444; }
+
+.pm-dialog { position: absolute; z-index: 50; left: 50%; top: 90px; transform: translateX(-50%); width: min(420px, 92%); background: #ececec; border: 1px solid #7a7a7a; border-radius: 8px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; }
+.pm-dtitle { padding: 6px 10px; font-weight: 600; border-bottom: 1px solid #c4c4c4; background: linear-gradient(#f2f2f2, #dddddd); border-radius: 8px 8px 0 0; }
+.pm-dbody { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.pm-dbtns { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 10px 10px; }
+.pm-field { width: 100%; box-sizing: border-box; border: 1px solid #9a9a9a; border-radius: 3px; padding: 3px 5px; background: #fff; }
+.pm-flist { background: #fff; border: 1px solid #a8a8a8; max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; }
+.pm-file { border: 0; background: none; text-align: left; padding: 3px 8px; cursor: default; display: flex; gap: 6px; }
+.pm-file:hover { background: #e6efff; }
+.pm-file.on { background: #3875d7; color: #fff; }
+.pm-file.dim { color: #999; }
+.pm-empty { margin: 8px; color: #666; }
+.pm-where code, .pm-files code { background: #fff; border: 1px solid #ddd; padding: 0 4px; border-radius: 3px; }
+.pm-ask { font-weight: 600; font-size: 12px; }
+.pm-png { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.pm-png label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.pm-png label.chk { flex-direction: row; align-items: center; gap: 6px; }
+.pm-png input[type=number], .pm-png input[type=text] { border: 1px solid #9a9a9a; border-radius: 3px; padding: 2px 4px; }
+.pm-png label:last-child { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .pm-main { grid-template-columns: 1fr 180px; }
+  .pm-top { grid-template-columns: 1fr; }
+  .pm-buttons { flex-direction: row; flex-wrap: wrap; }
+}

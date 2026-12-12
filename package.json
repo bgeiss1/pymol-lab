@@ -1,0 +1,11 @@
+{
+  "name": "pymol-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PyMOL Lab: practice with the PyMOL window and command line, for MIP 662.",
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "test": "node tests/run.mjs"
+  }
+}
