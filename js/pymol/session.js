@@ -378,7 +378,7 @@ export const geom = {
 };
 
 // ------------------------------------------------------------------ the commands
-const ALIASES = { dist: 'distance', show_as: 'as', color_deep: 'color', label2: 'label', 'util.cba': 'util.cba', 'util.color_chains': 'util.cbc', reinit: 'reinitialize', h_add: 'h_add', rename: 'set_name', super: 'super', delete_last: 'wizard.delete_last' };
+const ALIASES = { dist: 'distance', show_as: 'as', color_deep: 'color', label2: 'label', 'util.cba': 'util.cba', 'util.color_chains': 'util.cbc', reinit: 'reinitialize', h_add: 'h_add', super: 'super', delete_last: 'wizard.delete_last' };
 
 const COMMANDS = {
   async load(args, kw, ctx) {
@@ -1588,7 +1588,8 @@ export const CHECKS = {
     return s.events.some(e => e.name === 'png' && (c.minWidth === undefined || e.width >= c.minWidth) && (c.dpi === undefined || e.dpi >= c.dpi) && (c.ray === undefined || e.ray === c.ray) && (c.transparent === undefined || e.opaque === !c.transparent) && (c.bg === undefined || e.bg === asColor(c.bg)) && viaOk(e, c));
   },
   seqView(s, c) { return s.seqView === (c.on ?? true); },
-  wizard(s, c) { return c.active === false ? !s.wizard : !!s.wizard && (!c.mode || s.wizard.mode === c.mode); },
+  // active:false means the student opened the wizard during the exercise and has closed it again
+  wizard(s, c) { return c.active === false ? !s.wizard && s.events.some(e => e.name === 'wizard' && e.target === 'measurement') : !!s.wizard && (!c.mode || s.wizard.mode === c.mode); },
   cartoon(s, c) { const r = s.select(c.selection || 'all'); return r.count > 0 && s.refs(r.world, r.mask).every(x => x.obj.cartoon[x.i] === c.cartoonType); },
   cwd(s, c) { return s.cwd === c.dir; }
 };

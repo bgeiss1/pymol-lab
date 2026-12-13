@@ -45,7 +45,7 @@ export const SOLUTIONS = {
   'interface/contacts': { steps: [{ panel: ['il15_design24', 'A', 'find', 'polar contacts', 'between chains'], cmd: 'util.interchain_distances("il15_design24_interchain_polar","il15_design24",mode=2)' }, { type: 'show sticks, byres (chain A within 4 of chain B) or byres (chain B within 4 of chain A)' }], answers: [10] },
 
   'align/menu': { steps: [{ panel: ['il15_design24_af2', 'A', 'align', 'to molecule (*/CA)', 'il15_design24'], cmd: 'cmd.align("polymer and name CA and (il15_design24_af2)","polymer and name CA and (il15_design24)",quiet=0,object="aln_il15_design24_af2_to_il15_design24",reset=1)' }], answers: [12.9, 186] },
-  'align/chains': { steps: [{ type: 'align il15_design24_af2 and chain B, il15_design24 and chain B' }, { type: 'align il15_design24_af2 and chain A, il15_design24 and chain A' }], answers: [0.47, 10.6, 'The binder refolds as designed, but AlphaFold2 cannot fold IL-15 from one sequence'] },
+  'align/chains': { steps: [{ type: 'align il15_design24_af2 and chain B, il15_design24 and chain B' }, { type: 'align il15_design24_af2 and chain A, il15_design24 and chain A' }], answers: [0.47, 10.6, 'The binder refolds as designed, but AlphaFold2 does not reproduce the IL-15 fold'] },
   'align/compare': { steps: [{ type: 'super il15_design24_af2 and chain B, il15_design24 and chain B' }, { type: 'super il15_design13_af2 and chain B, il15_design13 and chain B' }], answers: [10.9, 'Design 24'] },
 
   'images/png': { steps: [{ type: 'bg_color white' }, { type: 'png binder_fig.png, width=1200, height=900, dpi=300, ray=1' }] },

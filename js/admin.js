@@ -26,7 +26,7 @@ const CHECK_HELP = [
   ['file', 'name, ext, minLines', 'PyMOL wrote this file (png, pdb, a log).'],
   ['image', 'minWidth, dpi, ray, transparent, bg, via', 'png saved an image with these properties.'],
   ['seqView', 'on', 'The sequence viewer is on (or off with on: false).'],
-  ['wizard', 'active, mode', 'The Measurement wizard is open (active: false means closed).'],
+  ['wizard', 'active, mode', 'The Measurement wizard is open (active: false means it was opened during the exercise and is closed again).'],
   ['cartoon', 'cartoonType, selection', 'The cartoon type (putty, tube, loop...) for every atom of the selection.'],
   ['cwd', 'dir', 'The working folder.']
 ];

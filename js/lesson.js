@@ -48,8 +48,10 @@ async function applySetup(s, setup = {}) {
     const [file, name] = String(f).split(/\s+as\s+/);
     await s.run(`load ${file}${name ? `, ${name}` : ''}`, 'script');
   }
+  const before = s.out.length;
   for (const c of setup.run || []) await s.run(c, 'script');
-  if (setup.run?.length) s.out = s.out.filter(o => !/^ (Executive|Selector|Setting|Spectrum|util)/.test(o.text));
+  // hide only the report lines the setup commands printed, never anything typed meanwhile
+  if (setup.run?.length) s.out = [...s.out.slice(0, before), ...s.out.slice(before).filter(o => !/^ (Executive|Selector|Setting|Spectrum|util)/.test(o.text))];
   s.events.length = 0; // checks only count what the student does from here
   s.emit('output'); s.emit('objects'); s.emit('look');
 }

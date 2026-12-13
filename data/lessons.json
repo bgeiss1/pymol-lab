@@ -3,11 +3,11 @@
  "subtitle": "MIP 662 · practice with PyMOL 3",
  "intro": "<p>PyMOL is the program we use to look at protein structures and make figures of them. These lessons teach both halves of PyMOL: the menus you click and the commands you type. Every menu item in PyMOL runs a command, so we show the two side by side. The menus are quicker to find, and the commands are faster, exact and easy to save in a script.</p><p>Each exercise opens a practice copy of open-source PyMOL 3 inside this page, with the same menus, object panel and command line as the real program. The structures are the ones from this course: the dengue virus NS5 methyltransferase (3EVG) and two of our RFD4-Proteina binders against bat IL-15, each with its AlphaFold2 refold. A list beside each task ticks off the steps as you do them. Download the same files below and repeat every exercise in real PyMOL.</p><p>The numbers in the answer boxes (atom counts, distances, RMSDs) were checked against real PyMOL. The practice copy prints the same output lines real PyMOL does.</p>",
  "filesIntro": "<p>These are the files the practice PyMOL loads. We removed hydrogens and solvent, and numbered IL-15 from residue 17 so it matches the hotspot numbers we used in BindCraft and RFD4. The B-factor column of the AlphaFold2 models holds pLDDT.</p>",
- "install": "<p>Open-source PyMOL is free. The simplest install on Mac, Windows or Linux uses conda: <code>conda install -c conda-forge pymol-open-source</code>, then start it by typing <code>pymol</code>. These lessons match open-source PyMOL 3. Schr&ouml;dinger also distributes a licensed build of PyMOL with the same menus and commands, and everything in these lessons works there too.</p><p>To use the course files in real PyMOL, download them to one folder, start PyMOL, and type <code>cd</code> followed by that folder, exactly as in lesson 2. <code>fetch 3evg</code> downloads 3EVG straight from the PDB, but our copy has hydrogens and waters removed, so use the download for the numbers in the answer boxes to match.</p>",
+ "install": "<p>Open-source PyMOL is free. The simplest install on Mac, Windows or Linux uses conda: <code>conda install -c conda-forge pymol-open-source</code>, then start it by typing <code>pymol</code>. These lessons match open-source PyMOL 3. Schr&ouml;dinger also distributes a licensed build of PyMOL with the same menus and commands, and everything in these lessons works there too.</p><p>To use the course files in real PyMOL, download them to one folder, start PyMOL, and type <code>cd</code> followed by that folder, exactly as in lesson 2. <code>fetch 3evg</code> downloads 3EVG straight from the PDB, but our copy has the waters and the bound SAH removed, so use the download for the numbers in the answer boxes to match.</p>",
  "files": [
   {
    "name": "3evg.pdb",
-   "about": "Dengue virus 2 NS5 methyltransferase (PDB 3EVG), apo, one chain, residues 8 to 264, 2,023 atoms.",
+   "about": "Dengue virus 2 NS5 methyltransferase (PDB 3EVG) with the bound SAH and the waters removed, one chain, residues 8 to 264, 2,023 atoms.",
    "size": "164 KB"
   },
   {
@@ -17,7 +17,7 @@
   },
   {
    "name": "il15_design24_af2.pdb",
-   "about": "AlphaFold2 refold of design 24 from its sequences alone. B-factors are pLDDT.",
+   "about": "AlphaFold2 refold of design 24 from its sequences. B-factors are pLDDT.",
    "size": "125 KB"
   },
   {
@@ -158,7 +158,7 @@
         "as and show do the same thing"
        ],
        "answer": "as draws the new representation and hides all the others on those atoms",
-       "hint": "Read the DESCRIPTION part of help as."
+       "hint": "The NOTES at the end of help as give it away. Or try it: type as sticks and watch the cartoon."
       }
      ]
     }
@@ -513,7 +513,7 @@
     {
      "id": "plddt",
      "title": "Color an AlphaFold model by confidence",
-     "prompt": "<p>This is the AlphaFold2 prediction for design 24, made from the sequence alone. Its B-factor column holds pLDDT. Color it so low confidence is red and high confidence is blue:</p><pre>spectrum b, red_white_blue</pre><p>Read the <code>Spectrum: range</code> line PyMOL prints. It gives the lowest and highest pLDDT in the model.</p>",
+     "prompt": "<p>This is the AlphaFold2 prediction for design 24, made from the design sequences. Its B-factor column holds pLDDT. Color it so low confidence is red and high confidence is blue:</p><pre>spectrum b, red_white_blue</pre><p>Read the <code>Spectrum: range</code> line PyMOL prints. It gives the lowest and highest pLDDT in the model.</p>",
      "setup": {
       "load": [
        "il15_design24_af2.pdb"
@@ -1127,7 +1127,7 @@
    "id": "align",
    "title": "Align and compare structures",
    "summary": "align and super, RMSD, and why what you align on changes the number.",
-   "intro": "<p>To compare two structures, PyMOL first lays one on top of the other. <code>align mobile, target</code> lines up the sequences, pairs the matching atoms, and moves the mobile object to fit the target as closely as it can. It then reports the <b>RMSD</b> (root mean square deviation), the average distance between paired atoms after the fit, in &Aring;. Under 1 &Aring; means the structures are nearly the same. Over 3 or 4 &Aring; means something differs.</p><p>align does not use every atom. It runs five cycles, and each cycle throws out the atom pairs that fit worst, so the RMSD it reports is for the atoms that remain. The output lists each cycle and the final count, for example <code>RMSD = 0.469 (529 to 529 atoms)</code>. <code>super</code> works the same way but pairs atoms by structure instead of by sequence, so it can compare proteins with unrelated sequences.</p><p>Here we check a design the way the RFD4 and BindCraft pipelines do. We fold the design sequence again with AlphaFold2 and align the prediction to the design. If the binder refolds into the shape we designed, that is a good sign. In the menus this is <b>A &gt; align &gt; to molecule</b>.</p><p>Most important: <b>the RMSD depends on what you align on</b>. Align the whole complex and you get one number, align one chain and you get another. Always say what you aligned.</p>",
+   "intro": "<p>To compare two structures, PyMOL first lays one on top of the other. <code>align mobile, target</code> lines up the sequences, pairs the matching atoms, and moves the mobile object to fit the target as closely as it can. It then reports the <b>RMSD</b> (root mean square deviation), the average distance between paired atoms after the fit, in &Aring;. Under 1 &Aring; means the structures are nearly the same. Over 3 or 4 &Aring; means something differs.</p><p>align does not use every atom. It runs up to five cycles, and each cycle throws out the atom pairs that fit worst, so the RMSD it reports is for the atoms that remain. The output lists each cycle and the final count, for example <code>RMSD = 0.469 (529 to 529 atoms)</code>. <code>super</code> works the same way but pairs atoms by structure instead of by sequence, so it can compare proteins with unrelated sequences.</p><p>Here we check a design the way the RFD4 and BindCraft pipelines do. We fold the design sequence again with AlphaFold2 and align the prediction to the design. If the binder refolds into the shape we designed, that is a good sign. In the menus this is <b>A &gt; align &gt; to molecule</b>.</p><p>Most important: <b>the RMSD depends on what you align on</b>. Align the whole complex and you get one number, align one chain and you get another. Always say what you aligned.</p>",
    "exercises": [
     {
      "id": "menu",
@@ -1227,11 +1227,11 @@
        "ask": "<p>What does this tell you?</p>",
        "type": "choice",
        "options": [
-        "The binder refolds as designed, but AlphaFold2 cannot fold IL-15 from one sequence",
+        "The binder refolds as designed, but AlphaFold2 does not reproduce the IL-15 fold",
         "The binder is misfolded",
         "The two chains are both wrong"
        ],
-       "answer": "The binder refolds as designed, but AlphaFold2 cannot fold IL-15 from one sequence",
+       "answer": "The binder refolds as designed, but AlphaFold2 does not reproduce the IL-15 fold",
        "hint": "Which chain matches, and which pLDDT was low in lesson 4?"
       }
      ]

@@ -244,6 +244,10 @@ for c in HELP:
     fn = getattr(cmd, c, None)
     if fn is not None and fn.__doc__:
         helptext[c] = fn.__doc__.rstrip()
+# Typed names that run another function, e.g. "as" runs cmd.show_as. help uses the typed name.
+for k, v in cmd.keyword.items():
+    if k not in helptext and getattr(v[0], '__doc__', None) and v[0].__name__ in HELP:
+        helptext[k] = v[0].__doc__.rstrip()
 
 json.dump({
     'version': cmd.get_version()[0],

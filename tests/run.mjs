@@ -171,6 +171,9 @@ await said('distance d1, resi 61 and name NZ, resi 146 and name OD1', ' Executiv
 await said('remove resi 264', ' Remove: eliminated');
 await said('pwd', '/Users/student/MIP662/pymol');
 await said('help show', 'USAGE');
+// every "help X" the lessons tell students to type prints the real help page (help as reads cmd.show_as)
+for (const t of new Set([...JSON.stringify(site).matchAll(/help (\w+)/g)].map(m => m[1]).filter(t => P.help[t] || t === 'as'))) await said('help ' + t, 'USAGE');
+await said('help as', 'cmd.show_as');
 const pl = parseLine(`cmd.label('''(name CA+C1*+C1' and (byres(sele)))''','''"%s-%s"%(resn,resi)''')`);
 ok(pl[0].args.length === 2 && pl[0].args[1] === '"%s-%s"%(resn,resi)', 'triple quoted Python strings from the menus parse');
 
