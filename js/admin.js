@@ -243,5 +243,26 @@ window.addEventListener('beforeunload', e => { if (J(draft) !== J(saved)) { e.pr
 const r = await fetch('data/lessons.json', { cache: 'no-store' });
 saved = await r.json();
 draft = clone(saved);
+// Deep link from the master dashboard: admin.html?l=<lesson id>&e=<exercise id>. Ids are used
+// so a link keeps working if lessons are reordered. An index still works, and anything that
+// matches nothing is ignored, so a stale link just opens the home page as before.
+function selectFromUrl() {
+  const q = new URLSearchParams(location.search);
+  const wantL = q.get('l');
+  if (wantL === null || !draft || !draft.lessons) return;
+  const pick = (arr, want) => {
+    let i = arr.findIndex(x => x && x.id === want);
+    if (i < 0 && /^\d+$/.test(want)) i = Number(want);
+    return i >= 0 && i < arr.length ? i : -1;
+  };
+  const li = pick(draft.lessons, wantL);
+  if (li < 0) return;
+  sel = { t: 'lesson', l: li };
+  const wantE = q.get('e');
+  if (wantE === null) return;
+  const ei = pick(draft.lessons[li].exercises || [], wantE);
+  if (ei >= 0) sel = { t: 'ex', l: li, e: ei };
+}
+selectFromUrl();
 drawForm();
 changed();
