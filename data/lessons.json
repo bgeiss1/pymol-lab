@@ -120,7 +120,7 @@
     {
      "id": "help",
      "title": "Ask PyMOL for help",
-     "prompt": "<p>Every PyMOL command has a help page you can read without leaving the program. Type <code>help show</code> in the <code>PyMol></code> command line and read what PyMOL prints in the output box. Then type <code>help as</code>.</p><p>you'll probably need to scroll the output box if the text runs off the top. The USAGE line tells you how to use the command, the words in square brackets are optional.</p>",
+     "prompt": "<p>Every PyMOL command has a help page you can read without leaving the program. Type <code>help show</code> in the <code>PyMol></code> command line and read what PyMOL prints in the output box. Then type <code>help as</code>.</p><p>You'll probably need to scroll the output box if the text runs off the top. The USAGE line tells you how to use the command, the words in square brackets are optional.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
