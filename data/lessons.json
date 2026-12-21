@@ -85,7 +85,7 @@
     {
      "id": "toggle",
      "title": "Hide and show an object",
-     "prompt": "<p>Click the name <b>3evg</b> in the object panel. The protein disappears but the object is still there, just turned off (its name goes grey). Click the name again to bring it back.</p><p>Now do the same thing by typing. <code>disable 3evg</code> turns the object off and <code>enable 3evg</code> turns it back on.</p>",
+     "prompt": "<p>Click the name <b>3evg</b> in the object panel. The protein will disappear but the object is still there, just turned off (its name goes grey). Click the name again to bring it back.</p><p>Now do the same thing by typing. <code>disable 3evg</code> turns the object off and <code>enable 3evg</code> turns it back on.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
