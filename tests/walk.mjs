@@ -1,6 +1,6 @@
 // Walks through every exercise in a real browser, the way a student would: typing at PyMOL>,
 // opening menus, clicking panel buttons, the sequence viewer and atoms in the 3D view, filling
-// in dialogs and answer boxes. Each exercise must end with every check ticked and "Done".
+// in dialogs and answer boxes. Each exercise must end with every check ticked and Next showing.
 //   node serve.mjs &      then      node tests/walk.mjs [http://localhost:8007] [lesson/exercise]
 // Needs Playwright with Chromium (not part of npm test).
 import { createRequire } from 'node:module';
@@ -111,7 +111,7 @@ for (const l of site.lessons) for (const e of l.exercises) {
   } catch (x) { err = x.message.split('\n')[0]; }
   const n = e.checks.length;
   const ticked = await page.locator('#checks li.ok').count();
-  const done = await page.locator('#done-msg').isVisible();
+  const done = await page.locator('#next-ex').isVisible();
   const good = !err && ticked === n && done && startOk < n;
   if (good) pass++; else fail++;
   console.log(`${good ? 'ok  ' : 'FAIL'} ${key}: ${ticked}/${n} checks${done ? ', done' : ''}${err ? `, error: ${err}` : ''}`);

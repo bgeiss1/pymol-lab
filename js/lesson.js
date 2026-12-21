@@ -19,7 +19,32 @@ if (!progress.get(`${lesson.id}/_read`).done) $('reading').open = true;
 $('reading').addEventListener('toggle', () => progress.set(`${lesson.id}/_read`, { done: true }));
 
 let exIndex = Math.max(0, lesson.exercises.findIndex(e => e.id === params.get('e')));
-let session = null, win = null, ex = null, hintsShown = 0, recorded = false;
+let session = null, win = null, ex = null, hintsShown = 0, recorded = false, missed = false;
+
+// A different word each time, so being right doesn't always read the same.
+const PRAISE = ['Correct!', 'Got it!', 'Nailed it!', 'Exactly!', "That's it!", 'Spot on!', 'Well done!', 'Yes!'];
+let praiseLeft = [], praiseLast = '';
+function praise() {
+  if (!praiseLeft.length) {
+    praiseLeft = [...PRAISE];
+    for (let i = praiseLeft.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [praiseLeft[i], praiseLeft[j]] = [praiseLeft[j], praiseLeft[i]];
+    }
+    // don't start a new round with the word the last one ended on
+    if (praiseLeft.at(-1) === praiseLast) [praiseLeft[0], praiseLeft[praiseLeft.length - 1]] = [praiseLeft.at(-1), praiseLeft[0]];
+  }
+  return (praiseLast = praiseLeft.pop());
+}
+
+// Hint and Show the steps stay out of the way until the student has had a go.
+// On an exercise with questions that means one wrong answer. Where there are no
+// questions there is nothing to miss, so they show from the start.
+function showHelp() {
+  const early = !!ex.questions?.length && !missed;
+  $('hint-btn').hidden = early || !ex.hints?.length;
+  $('sol-btn').hidden = early || !ex.explain;
+}
 
 const getJSON = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${f} did not load`); return r.json(); };
 // PyMOL's own colors, settings and menus, and what real PyMOL worked out for the course files
@@ -62,6 +87,7 @@ async function show(i) {
   history.replaceState(null, '', `?l=${lesson.id}&e=${ex.id}`);
   tabs();
   hintsShown = 0;
+  missed = false;
   recorded = !!progress.get(exId(lesson, ex)).done;
   $('ex-kind').textContent = `Exercise ${i + 1} of ${lesson.exercises.length}`;
   $('ex-title').textContent = ex.title;
@@ -70,7 +96,7 @@ async function show(i) {
   $('hint-btn').disabled = !ex.hints?.length;
   $('solution').hidden = true;
   $('solution').innerHTML = ex.explain || '';
-  $('sol-btn').hidden = !ex.explain;
+  showHelp();
   drawQuestions();
   await startSession();
 }
@@ -120,8 +146,11 @@ function runChecks() {
     header(site, lesson.id);
   }
   const done = recorded;
-  $('done-msg').hidden = !done;
-  $('done-msg').textContent = done ? (allC && allQ ? 'Done. Every step is in place.' : 'You finished this exercise earlier.') : '';
+  // Finishing speaks for itself: every check ticks, the tab gets a ✓ and Next appears.
+  // The only thing worth saying is that this one was already done on an earlier visit.
+  const earlier = done && !(allC && allQ);
+  $('done-msg').hidden = !earlier;
+  $('done-msg').textContent = earlier ? 'You finished this exercise earlier.' : '';
   const next = lesson.exercises[exIndex + 1], nextLesson = site.lessons[li + 1];
   const link = $('next-ex');
   link.hidden = !done;
@@ -150,8 +179,12 @@ function drawQuestions() {
     progress.set(exId(lesson, ex), { answers: cur });
     const res = box.querySelector(`.q[data-k="${k}"] .q-res`);
     if (!show || val === '' || val === undefined) { res.className = 'q-res'; res.innerHTML = ''; }
-    else if (isRight(q, val)) { res.className = 'q-res ok'; res.textContent = 'Right.'; }
-    else { res.className = 'q-res no'; res.innerHTML = `Not yet.${q.hint ? `<small>${q.hint}</small>` : ''}`; }
+    else if (isRight(q, val)) { res.className = 'q-res ok'; res.textContent = praise(); }
+    else {
+      res.className = 'q-res no';
+      res.innerHTML = `Not yet.${q.hint ? `<small>${q.hint}</small>` : ''}`;
+      if (!missed) { missed = true; showHelp(); }
+    }
     runChecks();
   };
   box.querySelectorAll('.q').forEach(div => {
