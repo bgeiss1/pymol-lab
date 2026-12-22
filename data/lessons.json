@@ -889,8 +889,8 @@
    "exercises": [
     {
      "id": "menu",
-     "title": "Polar contacts from the A menu",
-     "prompt": "<p>Click <b>A</b> on the <b>3evg</b> row and choose <b>find &gt; polar contacts &gt; within selection</b>. PyMOL draws every polar contact in the protein. Most of them hold the helices and strands together.</p>",
+     "title": "Finidng polar contacts from the A menu",
+     "prompt": "<p>Click <b>A</b> on the <b>3evg</b> row and choose <b>find &gt; polar contacts &gt; within selection</b>. PyMOL will draw every polar contact in the protein. Most of them hold the helices and strands together.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
