@@ -502,7 +502,7 @@
        "type": "color",
        "color": "oxygen",
        "selection": "il15_design24 and elem O",
-       "say": "Change O/N/S atom colors back with util.cnc"
+       "say": "Change O/N/S atom colors with util.cnc"
       },
       {
        "type": "rep",
