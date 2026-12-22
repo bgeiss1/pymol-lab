@@ -307,12 +307,12 @@
    "id": "reps",
    "title": "Representations",
    "summary": "Cartoon, lines, sticks, spheres and surface, from the S and H menus and with show, hide and as.",
-   "intro": "<p>A <b>representation</b> is how PyMOL draws atoms: lines, sticks, spheres, cartoon, surface, mesh, dots or labels. An atom can show several representations at once, and every atom keeps its own list. That is why you can draw a protein as a cartoon and still show a few side chains as sticks.</p><p>The <b>S</b> (show) and <b>H</b> (hide) buttons on each object row add and remove representations. The commands are <code>show</code>, <code>hide</code> and <code>as</code>, and each takes a representation and a selection: <code>show sticks, resi 61</code> adds sticks to residue 61, <code>hide everything, 3evg</code> clears the object, and <code>as cartoon</code> replaces whatever is shown with cartoon only.</p><p>When a protein loads, PyMOL draws the chain as a cartoon. The cartoon follows the backbone and draws helices as spirals and strands as arrows, so it shows the fold at a glance. Sticks show side chains, spheres show how much space atoms fill, and the surface shows the shape another molecule would touch.</p><p>In the NS5 methyltransferase, four residues do the chemistry: Lys61, Asp146, Lys181 and Glu217. This group is called the catalytic tetrad, and we will use it in several lessons.</p>",
+   "intro": "<p>A <b>representation</b> is how PyMOL draws atoms, including lines, sticks, spheres, cartoon, surface, mesh, dots or labels. An atom can show several representations at once, which is why you can draw a protein as a cartoon and still show a few side chains as sticks to highlight them.</p><p>The <b>S</b> (show) and <b>H</b> (hide) buttons on each object row add and remove representations. The commands for the command line to change representations are <code>show</code>, <code>hide</code> and <code>as</code> in the form of a representation and a selection. For example, <code>show sticks, resi 61</code> adds sticks to residue 61, <code>hide everything, 3evg</code> clears the object, and <code>as cartoon</code> replaces whatever is shown with cartoon only.</p><p>When PyMol loads a protein loads, the chain is drawn as a cartoon by default. The cartoon follows the backbone of the protein and draws helices as spirals and strands as arrows. Sticks can be used to show side chains, spheres show how much space atoms fill, and the surface shows the shape another molecule would touch.</p><p>In the NS5 methyltransferase, four residues are responsible for methyl transfer chemistry, specifically Lys61, Asp146, Lys181 and Glu217. We will use this catalytic tetrad in several lessons to practice representations.</p>",
    "exercises": [
     {
      "id": "menus",
      "title": "Show and hide from the menus",
-     "prompt": "<p>Use the menus only for this one. On the <b>3evg</b> row, click <b>H</b> and choose <b>everything</b>. The view goes empty. Then click <b>S</b> and choose <b>cartoon</b>. Finally click <b>S</b> again and choose <b>lines</b>.</p>",
+     "prompt": "<p>Use the menus only for this exercise. On the <b>3evg</b> row, click <b>H</b> and choose <b>everything</b>. The view will go empty. Then click <b>S</b> and choose <b>cartoon</b>, which will show the protein in cartoon representaiton. Finally click <b>S</b> again and choose <b>lines</b>. You should see residues as thin lines with atoms colored dependent on their type.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
@@ -348,8 +348,8 @@
     },
     {
      "id": "typed",
-     "title": "The same thing typed, plus sticks",
-     "prompt": "<p>Now type it. Clear the view, draw the cartoon, and add sticks for the four tetrad residues:</p><pre>hide everything\nshow cartoon\nshow sticks, resi 61+146+181+217</pre><p>The <code>+</code> in <code>resi 61+146+181+217</code> means \"or\" inside a list of residue numbers. Rotate the protein and find the four side chains close together in the middle of the domain.</p>",
+     "title": "Changing representation via CLI",
+     "prompt": "<p>Now we'll use the command line to change the representation. As before, we'll clear the view, draw the cartoon, and add sticks for the four tetrad residues:</p><pre>hide everything\nshow cartoon\nshow sticks, resi 61+146+181+217</pre><p>The <code>+</code> in <code>resi 61+146+181+217</code> means \"or\" inside a list of residue numbers. Rotate the protein and find the four side chains close together in the middle of the domain.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
