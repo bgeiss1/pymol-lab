@@ -829,7 +829,7 @@
     {
      "id": "angles",
      "title": "An angle and a dihedral",
-     "prompt": "<p>Measure the backbone at Asp146. The N, CA, C angle of one residue is set by its chemistry. The phi dihedral (C of residue 145, then N, CA, C of 146) is set by the fold.</p><pre>angle a146, resi 146 and name N, resi 146 and name CA, resi 146 and name C\nget_dihedral resi 145 and name C, resi 146 and name N, resi 146 and name CA, resi 146 and name C</pre>",
+     "prompt": "<p>Now we'll measure the backbone angle at Asp146. The phi dihedral (C of residue 145, then N, CA, C of 146) is determined by how the protein is folded.</p><pre>angle a146, resi 146 and name N, resi 146 and name CA, resi 146 and name C\nget_dihedral resi 145 and name C, resi 146 and name N, resi 146 and name CA, resi 146 and name C</pre>",
      "setup": {
       "load": [
        "3evg.pdb"
