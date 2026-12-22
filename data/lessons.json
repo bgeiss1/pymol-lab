@@ -984,8 +984,8 @@
   {
    "id": "interface",
    "title": "Look at a binder interface",
-   "summary": "Put the skills together on IL-15 and its designed binder: surface, interface residues, contacts.",
-   "intro": "<p>Design 24 is one of the RFD4-Proteina binders against bat IL-15 Face A, the face BindCraft also preferred. Chain A is IL-15 (residues 17 to 133) and chain B is the 83 residue binder. We aimed the design at Face A by naming hotspot residues: 43, 58, 62 to 66, 88, 104 and 106.</p><p>Three questions matter when you look at any designed binder. Where does it sit on the target? Which target residues does it touch, and are they the ones we asked for? What holds it there? PyMOL answers all three with commands you already know.</p><p>A standard picture puts the target as a surface (the shape the binder sees) and the binder as a cartoon. The interface is usually defined as the residues with any atom within 4 or 5 &Aring; of the other chain: <code>byres (chain A within 4 of chain B)</code>.</p>",
+   "summary": "Looking at surface, interface residues, contacts between IL-15 and a designed binder.",
+   "intro": "<p>Design 24 is one of the RFD4-Proteina binders against bat IL-15 Face A. Chain A is IL-15 (residues 17 to 133) and chain B is the 83 residue binder. We targeted protein design at Face A by specifying hotspot residues 43, 58, 62 to 66, 88, 104 and 106.</p><p>Three questions are important when you look at any protein interaction binder. Where does the binder interact with its  target? Which target residues does it touch, and are they the ones we asked for? What are the interacts that hold it there? PyMOL can answer all three with commands you already know.</p><p>A standard way to view these interactions is to set the target as a surface (the shape the binder sees) and the binder as a cartoon. The interface is usually defined as the residues with any atom within 4 or 5 &Aring; of the other chain, which can be selected for using <code>byres (chain A within 4 of chain B)</code>.</p>",
    "exercises": [
     {
      "id": "figure",
