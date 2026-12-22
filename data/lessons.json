@@ -716,7 +716,7 @@
     {
      "id": "wizard",
      "title": "Measure with the wizard",
-     "prompt": "<p>We showed the tetrad side chains as sticks. Open <b>Wizard &gt; Measurement</b>. Click any atom of Lys181, then any atom of Glu217. A yellow dashed line appears with its length. Then press <b>Done</b>.</p><p>Labels are on so you can find the residues. Zoom in with the right mouse button if the atoms are small.</p>",
+     "prompt": "<p>I've showed the tetrad side chains as sticks for you. Open <b>Wizard &gt; Measurement</b>. Click any atom of Lys181, then any atom of Glu217. A yellow dashed line appears with its length. Then press <b>Done</b>.</p><p>Labels are on so you can find the residues. Zoom in with the right mouse button if the atoms are too small.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
