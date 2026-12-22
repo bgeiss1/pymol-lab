@@ -33,10 +33,32 @@ export class Viewer {
       requestAnimationFrame(this.loop);
     };
     requestAnimationFrame(this.loop);
+    this.watchBackgroundClicks();
     this.schedule();
   }
 
-  destroy() { this.dead = true; this.unsub?.(); this.ro.disconnect(); try { this.v.clear(); } catch { /* gone */ } this.el.innerHTML = ''; }
+  // 3Dmol reports a click only when it lands on an atom, so a left click with no atom pick
+  // alongside it is a click on empty space. The check is deferred by a turn because the pick
+  // arrives on mouseup, which the browser fires after pointerup. A drag rotates the view and
+  // must not deselect, so anything that moved more than a few pixels is ignored.
+  watchBackgroundClicks() {
+    this.lastPick = 0;
+    let down = null;
+    this.onDown = ev => { down = ev.button === 0 ? { x: ev.clientX, y: ev.clientY } : null; };
+    this.onUp = ev => {
+      const d = down; down = null;
+      if (ev.button !== 0 || !d || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 4) return;
+      setTimeout(() => { if (!this.dead && performance.now() - this.lastPick > 150) this.s.backgroundClick(); }, 0);
+    };
+    this.el.addEventListener('pointerdown', this.onDown);
+    this.el.addEventListener('pointerup', this.onUp);
+  }
+
+  destroy() {
+    this.dead = true;
+    this.el.removeEventListener('pointerdown', this.onDown);
+    this.el.removeEventListener('pointerup', this.onUp);
+    this.unsub?.(); this.ro.disconnect(); try { this.v.clear(); } catch { /* gone */ } this.el.innerHTML = ''; }
 
   schedule() {
     if (this.pending) return;
@@ -64,7 +86,7 @@ export class Viewer {
     }
     const model = this.v.addModel();
     model.addAtoms(atoms);
-    model.setClickable({}, true, atom => this.s.clickAtom(atom.pmobj, atom.serial));
+    model.setClickable({}, true, atom => { this.lastPick = performance.now(); this.s.clickAtom(atom.pmobj, atom.serial); });
     return model;
   }
 

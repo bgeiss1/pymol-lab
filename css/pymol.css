@@ -37,7 +37,27 @@
 .pm-3d { position: relative; flex: 1; min-height: 0; }
 .pm-3d.raying::after { content: "Ray tracing..."; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgba(0, 0, 0, 0.35); font-size: 14px; }
 .pm-prompt { position: absolute; left: 8px; top: 6px; color: #fff; font: 13px Menlo, Consolas, monospace; pointer-events: none; text-shadow: 0 0 3px #000; z-index: 5; }
-.pm-seq { flex: none; max-height: 132px; overflow: auto; background: #000; color: #ccc; border-bottom: 1px solid #333; padding: 4px 6px 2px; font-size: 12px; white-space: nowrap; }
+/* The residue row must never sit under the horizontal scrollbar. On macOS both Chrome and
+   Firefox draw that bar as an OVERLAY: it takes no layout space and is painted on top of the
+   content, and hovering it makes it expand, so it swallows the clicks on a row only 16px tall.
+   Styling the bar fixes Chrome but Firefox ignores ::-webkit-scrollbar, so the clearance here
+   is geometric instead and holds in any browser: SEQ_PAD_BOTTOM of padding keeps the last row
+   that far above the bottom of the scrollport, where an overlay bar is drawn, at every scroll
+   position. scrollbar-width and scrollbar-color are Firefox's own properties, for looks only.
+   Change the padding and the bar height together, and keep the padding the larger of the two. */
+.pm-seq { flex: none; max-height: 132px; overflow: auto; background: #000; color: #ccc; border-bottom: 1px solid #333; padding: 4px 6px 16px; font-size: 12px; white-space: nowrap; scrollbar-width: thin; scrollbar-color: #4a4a4a #141414; user-select: none; }
+/* The object panel, the menus and the file lists hold small click targets at their edges, so
+   they get a themed bar too. Their rows are wide, so a sliver of overlay costs no click. */
+.pm-objects, .pm-menu, .pm-flist { scrollbar-width: thin; }
+.pm-objects { scrollbar-color: #4a4a4a #141414; }
+.pm-seq::-webkit-scrollbar, .pm-objects::-webkit-scrollbar, .pm-menu::-webkit-scrollbar, .pm-flist::-webkit-scrollbar { height: 8px; width: 8px; }
+.pm-seq::-webkit-scrollbar-track, .pm-seq::-webkit-scrollbar-corner { background: #141414; }
+.pm-objects::-webkit-scrollbar-track, .pm-objects::-webkit-scrollbar-corner { background: #141414; }
+.pm-menu::-webkit-scrollbar-track, .pm-flist::-webkit-scrollbar-track { background: #e2e2e2; }
+.pm-seq::-webkit-scrollbar-thumb, .pm-objects::-webkit-scrollbar-thumb { background: #4a4a4a; border-radius: 5px; }
+.pm-seq::-webkit-scrollbar-thumb:hover, .pm-objects::-webkit-scrollbar-thumb:hover { background: #6e6e6e; }
+.pm-menu::-webkit-scrollbar-thumb, .pm-flist::-webkit-scrollbar-thumb { background: #a8a8a8; border-radius: 5px; }
+.pm-menu::-webkit-scrollbar-thumb:hover, .pm-flist::-webkit-scrollbar-thumb:hover { background: #8a8a8a; }
 .pm-sline { display: flex; align-items: flex-end; padding-top: 12px; }
 .pm-sobj { color: #fff; margin-right: 8px; font-weight: 600; }
 .pm-schain { color: #8fb4ff; margin: 0 3px; }
@@ -46,6 +66,8 @@
 .pm-sres.tick::before { content: attr(data-num); position: absolute; left: 0; top: -12px; font-size: 10px; color: #9a9a9a; }
 .pm-sres:hover { background: #3a3a3a; }
 .pm-sres.on { background: #ff4dff; color: #000; }
+/* the range under the pointer while a drag is still in progress */
+.pm-sres.band, .pm-sres.on.band { background: #a832a8; color: #fff; }
 
 .pm-panel { display: flex; flex-direction: column; background: #1c1c1c; color: #e8e8e8; border-left: 1px solid #333; min-height: 0; }
 .pm-objects { flex: 1; overflow-y: auto; padding: 3px 3px 6px; }

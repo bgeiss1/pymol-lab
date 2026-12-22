@@ -72,6 +72,7 @@ export class PyMOLWindow {
     this.buildMenubar();
     this.buildButtons();
     this.bindInput();
+    this.bindSeqDrag();
     this.shown = 0;
     this.unsub = session.on((what, extra) => {
       if (what === 'output') this.drawOutput();
@@ -459,6 +460,71 @@ DblClk  Menu  -   PkAt</pre>`;
     box.appendChild(el('div', 'pm-state', 'State &nbsp;&nbsp;1/&nbsp;&nbsp;&nbsp;1'));
   }
 
+  // Click or drag across the sequence, as in PyMOL. Bound once on the strip, which outlives
+  // every redraw, because the residue spans inside it are rebuilt whenever anything changes.
+  // A drag of one residue is just a click, so the existing toggle behaviour is untouched.
+  bindSeqDrag() {
+    const box = this.$('.pm-seq');
+    let anchor = null, last = null, spans = [];
+    // A drag follows the pointer's x along the line it started on, not what is under the
+    // pointer, because the row is 16px tall and drifting off it should not end the range.
+    // Positions are read once, when the drag starts, and are relative to that line.
+    const measure = line => {
+      const base = line.offsetLeft;
+      spans = [...line.querySelectorAll('.pm-sres')].map(e => ({ e, a: e.offsetLeft - base, b: e.offsetLeft - base + e.offsetWidth }));
+    };
+    const spanAt = x => {
+      if (!anchor || !spans.length) return null;
+      const px = x - anchor.parentElement.getBoundingClientRect().left;
+      let best = spans[0], bestD = Infinity;
+      for (const s of spans) {
+        const d = px < s.a ? s.a - px : px > s.b ? px - s.b : 0;
+        if (d < bestD) { bestD = d; best = s; }
+        if (!d) break;
+      }
+      return best.e;
+    };
+    const range = (a, b) => {
+      const all = [...a.parentElement.querySelectorAll('.pm-sres')];
+      const i = all.indexOf(a), j = all.indexOf(b);
+      return all.slice(Math.min(i, j), Math.max(i, j) + 1);
+    };
+    const band = list => {
+      for (const e of box.querySelectorAll('.pm-sres.band')) e.classList.remove('band');
+      for (const e of list) e.classList.add('band');
+    };
+    box.addEventListener('pointerdown', ev => {
+      const r = ev.button === 0 ? ev.target.closest?.('.pm-sres') : null;
+      if (!r) return;
+      ev.preventDefault(); // otherwise the browser drags a text selection across the letters
+      anchor = last = r;
+      measure(r.parentElement);
+      band([r]);
+      try { box.setPointerCapture(ev.pointerId); } catch { /* no capture, moves still arrive */ }
+    });
+    box.addEventListener('pointermove', ev => {
+      if (!anchor) return;
+      const r = spanAt(ev.clientX);
+      if (!r || r === last) return;
+      last = r;
+      band(range(anchor, last));
+    });
+    const finish = ev => {
+      if (!anchor) return;
+      const list = range(anchor, last || anchor);
+      const obj = anchor.parentElement.dataset.obj;
+      anchor = last = null;
+      spans = [];
+      band([]);
+      try { box.releasePointerCapture(ev.pointerId); } catch { /* already released */ }
+      if (!obj) return;
+      if (list.length === 1) this.s.clickAtom(obj, +list[0].dataset.ca, { fromSeq: true });
+      else this.s.dragSelect(obj, list.map(e => +e.dataset.ca));
+    };
+    box.addEventListener('pointerup', finish);
+    box.addEventListener('pointercancel', finish);
+  }
+
   // ------------------------------------------------------------------ the sequence viewer
   drawSeq() {
     const s = this.s, box = this.$('.pm-seq');
@@ -471,6 +537,7 @@ DblClk  Menu  -   PkAt</pre>`;
       if (!o.enabled) continue;
       const m = o.mol;
       const line = el('div', 'pm-sline');
+      line.dataset.obj = o.name;
       line.appendChild(el('span', 'pm-sobj', esc(o.name)));
       let lastChain = null, count = 0;
       for (const [r0, r1] of m.residues) {
@@ -482,8 +549,8 @@ DblClk  Menu  -   PkAt</pre>`;
         const b = el('span', 'pm-sres' + (picked ? ' on' : '') + (code.length > 1 ? ' het' : ''), esc(code));
         b.title = `${m.resn[i0]} ${m.resi[i0]} (chain ${ch})`;
         b.dataset.num = m.resi[i0];
-        if (count++ % 10 === 0) b.classList.add('tick');
-        b.onclick = () => s.clickAtom(o.name, ca, { fromSeq: true });
+        b.dataset.ca = ca; // bindSeqDrag reads this, so a click and a drag go the same way
+        if (count++ % 10 === 0) b.classList.add('tick'); // the number printed above every tenth
         line.appendChild(b);
       }
       box.appendChild(line);

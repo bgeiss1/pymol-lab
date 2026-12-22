@@ -191,6 +191,41 @@ export class Session {
     this.event('click', { object: o.name, resi: m.resi[i], chain: m.chain[i], atom: m.name[i], added: !had, count: n, via: fromSeq ? 'seq' : 'mouse' });
     this.log?.lines.push(`cmd.select('sele',"${had ? '(sele) and not ' : '(sele) or '}byres(/${o.name}/${m.segi[i]}/${m.chain[i]}/${m.resi[i]}/${m.name[i]})",enable=1)`);
   }
+  // A drag across the sequence viewer. PyMOL takes the whole range the drag covered and lets
+  // the residue it started on decide: if that one was not in (sele) the range goes in, if it
+  // was, the range comes out. One printed line and one logged command, not one per residue.
+  dragSelect(objName, cas) {
+    const o = this.objects.get(objName);
+    if (!o || o.type !== 'molecule' || !cas.length) return;
+    if (this.wizard?.type === 'measurement') return;
+    const m = o.mol, a = cas[0];
+    this.print(` You clicked /${o.name}/${m.segi[a]}/${m.chain[a]}/${m.resn[a]}\`${m.resi[a]}`);
+    let sel = this.selections.get('sele');
+    if (!sel || !this.selEnabled.get('sele')) { sel = new Map(); this.selections.set('sele', sel); }
+    const set = sel.get(o.name) || new Set(); sel.set(o.name, set);
+    const add = !set.has(a);
+    const want = new Set(cas.map(ca => m.resIndex[ca]));
+    for (let j = 0; j < m.n; j++) if (want.has(m.resIndex[j])) add ? set.add(j) : set.delete(j);
+    this.selEnabled.set('sele', true);
+    if (!this.order.includes('sele')) this.order.push('sele');
+    this.touch(); this.emit('objects'); this.emit('look');
+    let n = 0; for (const x of sel.values()) n += x.size;
+    // one event per residue, so a check counting clicks sees a drag the same way it sees clicks
+    for (const ca of cas) this.event('click', { object: o.name, resi: m.resi[ca], chain: m.chain[ca], atom: m.name[ca], added: add, count: n, via: 'seq' });
+    this.log?.lines.push(`cmd.select('sele',"${add ? '(sele) or ' : '(sele) and not '}byres(${o.name} and resi ${cas.map(c => m.resi[c]).join('+')})",enable=1)`);
+  }
+  // A left click on empty space in the 3D view. As in PyMOL this clears the selection you were
+  // building: the indicators go, and the next atom clicked starts a new (sele). Same effect as
+  // the deselect command, so the wizard (which picks atoms of its own) is left alone.
+  backgroundClick() {
+    if (this.wizard) return false;
+    if (![...this.selEnabled.values()].some(Boolean)) return false;
+    for (const n of this.selEnabled.keys()) this.selEnabled.set(n, false);
+    this.emit('objects'); this.emit('look');
+    this.event('deselect', { via: 'mouse' });
+    this.log?.lines.push('cmd.deselect()');
+    return true;
+  }
   // a measurement object's atoms, written as a selection, so zoom d1 works as in PyMOL
   measureAsSelection(sel) {
     const mo = this.objects.get(unquote(String(sel)));
@@ -1170,7 +1205,8 @@ async function measureDistance(args, kw, ctx) {
   name = this.validName(name);
   if (unquote(String(s2)) === 'same') s2 = s1;
   const mode = num(args[4] ?? kw.mode, 0);
-  if (![0, 1, 2].includes(mode)) { this.note(` This practice PyMOL finds polar contacts (mode=2) and plain distances. Real PyMOL also finds ${({ 3: 'contacts between atoms and their neighbours', 4: 'contacts by vdW overlap', 5: 'metal contacts', 6: 'pi-pi interactions', 7: 'pi-cation interactions', 8: 'ring centroid distances', 9: 'halogen bonds', 10: 'salt bridges' })[mode] || 'other kinds of contact'} with mode=${mode}.`); return; }
+  // the wording of these follows `help distance`, which this practice PyMOL ships verbatim
+  if (![0, 1, 2].includes(mode)) { this.note(` This practice PyMOL finds all distances (mode=0), bond distances (mode=1) and polar contacts (mode=2). Real PyMOL also finds ${({ 3: 'distances that honour the distance_exclusion setting', 4: 'distances between centroids', 5: 'pi-pi and pi-cation interactions', 6: 'pi-pi interactions', 7: 'pi-cation interactions', 8: 'contacts by the ratio of the distance to the sum of the vdW radii' })[mode] || 'other kinds of contact'} with mode=${mode}.`); return; }
   let cutoff = num(args[3] ?? kw.cutoff, -1);
   if (cutoff < 0) cutoff = mode === 2 ? num(this.settings.h_bond_cutoff_center, 3.6) : 1000;
   const a = this.select(s1), b = this.select(s2);
@@ -1211,14 +1247,25 @@ async function measureDistance(args, kw, ctx) {
       if (d <= Math.min(cutoff, 3.2) && !seen.has(key) && !seen.has(rkey)) { seen.add(key); items.push({ atoms: [p, q], value: d }); }
     }
   } else {
-    for (const p of A) for (const q of B) {
-      if (p.obj === q.obj && p.i === q.i) continue;
-      const key = [p.obj.name, p.i, q.obj.name, q.i].join(':'), rkey = [q.obj.name, q.i, p.obj.name, p.i].join(':');
-      if (seen.has(rkey) || seen.has(key)) continue;
-      const d = geom.dist(this.xyz(p), this.xyz(q));
-      if (d <= cutoff) { seen.add(key); items.push({ atoms: [p, q], value: d }); }
-      if (items.length > 5000) break;
+    // Each item becomes a dashed cylinder and a label in the 3D view, so an unbounded mode=0
+    // over a whole protein would lock the page up. The old cap broke only the inner loop, so
+    // it never actually stopped. Stop for real and say so, rather than freezing.
+    const LIMIT = 300; // measured: each item is a dashed cylinder and a label, about 2ms to draw
+    let capped = false;
+    for (const p of A) {
+      for (const q of B) {
+        if (p.obj === q.obj && p.i === q.i) continue;
+        // mode 1 is PyMOL's "only bond distances": just the pairs that are actually bonded
+        if (mode === 1 && !(p.obj === q.obj && p.obj.mol.adj[p.i].includes(q.i))) continue;
+        const key = [p.obj.name, p.i, q.obj.name, q.i].join(':'), rkey = [q.obj.name, q.i, p.obj.name, p.i].join(':');
+        if (seen.has(rkey) || seen.has(key)) continue;
+        const d = geom.dist(this.xyz(p), this.xyz(q));
+        if (d <= cutoff) { seen.add(key); items.push({ atoms: [p, q], value: d }); }
+        if (items.length >= LIMIT) { capped = true; break; }
+      }
+      if (capped) break;
     }
+    if (capped) this.note(` Stopping at ${LIMIT} distances. Give a cutoff or a smaller selection, for example distance d, resi 61, 3evg, 4.`);
   }
   const append = ctx.append || (kw.reset !== undefined && !truthy(kw.reset) && this.objects.has(name));
   const o = measurementObject.call(this, name, 'distance', items, { ...ctx, noLabels: num(kw.label, 1) === 0 }, append);

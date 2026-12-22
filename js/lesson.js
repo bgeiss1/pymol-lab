@@ -20,6 +20,7 @@ $('reading').addEventListener('toggle', () => progress.set(`${lesson.id}/_read`,
 
 let exIndex = Math.max(0, lesson.exercises.findIndex(e => e.id === params.get('e')));
 let session = null, win = null, ex = null, hintsShown = 0, recorded = false, missed = false;
+let acts = 0, helped = false, allChecks = false;
 
 // A different word each time, so being right doesn't always read the same.
 const PRAISE = ['Correct!', 'Got it!', 'Nailed it!', 'Exactly!', "That's it!", 'Spot on!', 'Well done!', 'Yes!'];
@@ -38,10 +39,14 @@ function praise() {
 }
 
 // Hint and Show the steps stay out of the way until the student has had a go.
-// On an exercise with questions that means one wrong answer. Where there are no
-// questions there is nothing to miss, so they show from the start.
+// On an exercise with questions that means one wrong answer. On one with nothing to
+// answer it means TRIES commands or menu actions with the checks still not all ticked,
+// so a student who gets it right first time is never offered help they did not need.
+// Once help is out it stays out for the rest of the exercise.
+const TRIES = 3;
 function showHelp() {
-  const early = !!ex.questions?.length && !missed;
+  if (!helped) helped = ex.questions?.length ? missed : acts >= TRIES && !allChecks;
+  const early = !helped;
   $('hint-btn').hidden = early || !ex.hints?.length;
   $('sol-btn').hidden = early || !ex.explain;
 }
@@ -88,6 +93,9 @@ async function show(i) {
   tabs();
   hintsShown = 0;
   missed = false;
+  acts = 0;
+  helped = false;
+  allChecks = false;
   recorded = !!progress.get(exId(lesson, ex)).done;
   $('ex-kind').textContent = `Exercise ${i + 1} of ${lesson.exercises.length}`;
   $('ex-title').textContent = ex.title;
@@ -106,7 +114,10 @@ async function startSession() {
   session = new Session({ fetchFile: cachedFetch, derived, files: site.files.map(f => f.name), aligns });
   win = new PyMOLWindow($('desk'), session);
   window.pymol = { session, win }; // handy in the browser console
-  session.on((what) => { if (['event', 'objects', 'look', 'settings', 'wizard', 'files'].includes(what)) scheduleCheck(); });
+  session.on((what) => {
+    if (what === 'ran') acts++; // every command typed or menu item picked, setup aside
+    if (what === 'ran' || ['event', 'objects', 'look', 'settings', 'wizard', 'files'].includes(what)) scheduleCheck();
+  });
   if (ex.setup?.load?.length) {
     $('status').hidden = false;
     $('status').textContent = 'Loading the structures into PyMOL...';
@@ -118,6 +129,7 @@ async function startSession() {
     $('status').textContent = `Could not set up this exercise: ${e.message}`;
     return;
   }
+  acts = 0; // the setup ran its own commands, they are not the student's
   $('status').hidden = true;
   runChecks();
 }
@@ -139,6 +151,8 @@ function runChecks() {
   const a = answers();
   const allQ = qs.every((q, k) => isRight(q, a[k]));
   const allC = res.every(r => r.ok);
+  allChecks = allC;
+  showHelp();
   if (allC && allQ && !recorded) {
     recorded = true;
     progress.set(exId(lesson, ex), { done: true });
@@ -202,6 +216,13 @@ $('hint-btn').onclick = () => {
   $('hint-btn').disabled = hintsShown >= ex.hints.length;
 };
 $('sol-btn').onclick = () => { $('solution').hidden = !$('solution').hidden; };
-$('restart').onclick = () => { if (confirm('Throw away what you did in PyMOL and start this exercise again?')) startSession(); };
+// A real start over: the PyMOL session, the answers typed, the hints already read and the
+// steps if they were open. Rebuilding the session alone left the answers sitting there marked
+// right, so the exercise could not be done again.
+$('restart').onclick = () => {
+  if (!confirm('Start this exercise again? This clears what you did in PyMOL and any answers you have typed.')) return;
+  progress.set(exId(lesson, ex), { answers: {} });
+  show(exIndex);
+};
 
 await show(exIndex);
