@@ -990,7 +990,7 @@
     {
      "id": "figure",
      "title": "Surface and cartoon",
-     "prompt": "<p>Build the standard binder picture:</p><pre>hide everything\nshow surface, chain A\nshow cartoon, chain B\nutil.cbc</pre><p><code>util.cbc</code> colors by chain, the same as <b>C &gt; by chain &gt; by chain</b>. Rotate until you see where the binder sits on IL-15.</p>",
+     "prompt": "<p>Build the standard binder picture:</p><pre>hide everything\nshow surface, chain A\nshow cartoon, chain B\nutil.cbc</pre><p><code>util.cbc</code> colors by chain, the same as <b>C &gt; by chain &gt; by chain</b>. Rotate until you see where the binder sits on IL-15.</p><p>The surface has a hole where the binder sits. That is not a mistake. PyMOL builds the surface from every atom in the object, so the chain A atoms the binder covers are buried and get no surface of their own. The hole is the footprint of the binder.</p>",
      "setup": {
       "load": [
        "il15_design24.pdb"
