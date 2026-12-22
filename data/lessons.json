@@ -764,8 +764,8 @@
     },
     {
      "id": "typed",
-     "title": "Exact distances by command",
-     "prompt": "<p>Is Lys181 in a salt bridge with Glu217? Measure from the lysine NZ to both glutamate oxygens:</p><pre>distance sb1, resi 181 and name NZ, resi 217 and name OE1\ndistance sb2, resi 181 and name NZ, resi 217 and name OE2</pre><p>Then get the exact value of the shorter one with <code>get_distance resi 181 and name NZ, resi 217 and name OE2</code>.</p>",
+     "title": "Using commands to get distances",
+     "prompt": "<p>Does Lys181 form a salt bridge with Glu217? Measure from the lysine NZ to both glutamate oxygens using the following commands:</p><pre>distance sb1, resi 181 and name NZ, resi 217 and name OE1\ndistance sb2, resi 181 and name NZ, resi 217 and name OE2</pre><p>Then get the exact value of the shorter one with <code>get_distance resi 181 and name NZ, resi 217 and name OE2</code>.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
