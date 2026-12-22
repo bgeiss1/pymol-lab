@@ -479,7 +479,7 @@
     {
      "id": "typed",
      "title": "Choose the colors yourself",
-     "prompt": "<p>Type these three commands:</p><pre>color marine, chain A\ncolor orange, chain B\nutil.cnc</pre><p>The last one puts the element colors back on the nitrogens, oxygens and sulfurs. Show the side chains with <code>show sticks</code> to see the effect.</p>",
+     "prompt": "<p>Type these four commands:</p><pre>color marine, chain A\ncolor orange, chain B\nutil.cnc\nshow sticks</pre><p><code>util.cnc</code> puts the element colors back on the nitrogens, oxygens and sulfurs, and it needs no selection. <code>show sticks</code> is what lets you see it. Once the bonds are drawn, the carbons stay marine and orange while the nitrogens go blue, the oxygens red and the sulfurs yellow.</p>",
      "setup": {
       "load": [
        "il15_design24.pdb"
@@ -502,11 +502,18 @@
        "type": "color",
        "color": "oxygen",
        "selection": "il15_design24 and elem O",
-       "say": "Oxygens back to red with util.cnc"
+       "say": "Change O/N/S atom colors back with util.cnc"
+      },
+      {
+       "type": "rep",
+       "rep": "sticks",
+       "selection": "il15_design24 and polymer",
+       "say": "Show sticks so the element colors are visible"
       }
      ],
      "hints": [
-      "<p><code>util.cnc</code> needs no selection. It works on everything.</p>"
+      "<p><code>util.cnc</code> needs no selection. It works on everything.</p>",
+      "<p><code>show sticks</code> with no selection draws every bond in the object, side chains included.</p>"
      ],
      "explain": "<pre>color marine, chain A\ncolor orange, chain B\nutil.cnc\nshow sticks</pre>"
     },
