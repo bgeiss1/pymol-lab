@@ -681,7 +681,7 @@
     {
      "id": "labels",
      "title": "Label residues",
-     "prompt": "<p>Label the tetrad from the menu: click <b>L</b> on the <b>(tetrad)</b> row and choose <b>residues</b>. PyMOL writes a label such as LYS-61 at each C-alpha.</p><p>The typed version gives you control over the text: <code>label tetrad and name CA, \"%s%s\" % (resn, resi)</code> writes LYS61 instead. <code>label tetrad</code> with nothing after it clears the labels.</p>",
+     "prompt": "<p>Let's label the tetrad from the menu. Click <b>L</b> on the <b>(tetrad)</b> row and choose <b>residues</b>. PyMOL writes a label such as LYS-61 at each C-alpha.</p><p>The typed version gives you control over the text: <code>label tetrad and name CA, \"%s%s\" % (resn, resi)</code> writes LYS61 instead. <code>label tetrad</code> with nothing after it clears the labels.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
