@@ -349,7 +349,7 @@
     {
      "id": "typed",
      "title": "Changing representation via CLI",
-     "prompt": "<p>Now we'll use the command line to change the representation. As before, we'll clear the view, draw the cartoon, and add sticks for the four tetrad residues:</p><pre>hide everything\nshow cartoon\nshow sticks, resi 61+146+181+217</pre><p>The <code>+</code> in <code>resi 61+146+181+217</code> means \"or\" inside a list of residue numbers. Rotate the protein and find the four side chains close together in the middle of the domain.</p>",
+     "prompt": "<p>Now we'll use the command line to change the representation. As before, we'll clear the view, draw the cartoon, and add sticks for the four tetrad residues:</p><pre>hide everything\nshow cartoon\nshow sticks, resi 61+146+181+217</pre><p>The <code>+</code> in <code>resi 61+146+181+217</code> means \"or\" inside a list of residue numbers. Rotate the protein and find the four side chains close together in the middle of the protein. This is where the methyl-transfer magic happens.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
