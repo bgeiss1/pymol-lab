@@ -402,7 +402,7 @@
     {
      "id": "surface",
      "title": "A see-through surface",
-     "prompt": "<p>Show the molecular surface on top of the cartoon with <code>show surface</code>. The surface hides everything inside it, so make it see-through from the menu: <b>Setting &gt; Transparency &gt; Surface &gt; 50%</b>.</p><p>The menu item is a command too. It runs <code>set transparency, 0.5</code>, and PyMOL reports the change in the output box.</p>",
+     "prompt": "<p>Next we'll show the molecular surface of 3EVG on top of the cartoon with <code>show surface</code>, which produces a nice effect. The surface hides everything inside it by default (0% transparent), so make it see-through from the menu via <b>Setting &gt; Transparency &gt; Surface &gt; 50%</b>.</p><p>You can also set transparency via CLI with <code>set transparency, 0.5</code>.</p>",
      "setup": {
       "load": [
        "3evg.pdb"
