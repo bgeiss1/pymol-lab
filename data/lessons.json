@@ -268,7 +268,7 @@
     {
      "id": "rename",
      "title": "Rename and delete",
-     "prompt": "<p>Two objects are loaded. Rename <b>3evg</b> to <b>mtase</b> with the menu: click the <b>A</b> button on the 3evg row and choose <b>rename object</b>, then type the new name. Then delete the design object by typing <code>delete il15_design24</code>.</p><p>The command for renaming is <code>set_name 3evg, mtase</code>, if you prefer to type it next time.</p>",
+     "prompt": "<p>Two objects are loaded. Rename <b>3evg</b> to <b>mtase</b> with the menu. Do this by clicking the <b>A</b> button on the 3evg row and choosing <b>rename object</b>, then type the new name. Delete the design object by typing <code>delete il15_design24</code>.</p><p>The command for renaming is <code>set_name 3evg, mtase</code>, if you prefer to type it next time.</p>",
      "setup": {
       "load": [
        "3evg.pdb",
