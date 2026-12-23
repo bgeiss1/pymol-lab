@@ -1246,7 +1246,7 @@
     {
      "id": "compare",
      "title": "A good design and a poor one",
-     "prompt": "<p>Design 13 came from the same run. Compare both designs with their refolds using <code>super</code> on the binder chain:</p><pre>super il15_design24_af2 and chain B, il15_design24 and chain B\nsuper il15_design13_af2 and chain B, il15_design13 and chain B</pre>",
+     "prompt": "<p>Design 13 came from the same run. All four structures are loaded. The two designs are <b>grey</b>, their two AlphaFold2 refolds are <b>blue</b>, only the binder chain is drawn, and only design 24 is switched on.</p><p>Fit the design 24 refold onto design 24:</p><pre>super il15_design24_af2 and chain B, il15_design24 and chain B</pre><p>Grey and blue should land on top of each other. Now switch to the other pair. In the object panel click <b>il15_design24</b> and <b>il15_design24_af2</b> to switch them off, then click <b>il15_design13</b> and <b>il15_design13_af2</b> to switch them on. Then run:</p><pre>super il15_design13_af2 and chain B, il15_design13 and chain B\nzoom il15_design13 and chain B, 4</pre><p>Look at grey against blue this time, then compare the two RMSD values.</p>",
      "setup": {
       "load": [
        "il15_design24.pdb",
@@ -1255,7 +1255,14 @@
        "il15_design13_af2.pdb"
       ],
       "run": [
-       "util.cbc"
+       "hide everything",
+       "show cartoon, chain B",
+       "color grey70, il15_design24 or il15_design13",
+       "color marine, il15_design24_af2 or il15_design13_af2",
+       "disable il15_design13",
+       "disable il15_design13_af2",
+       "orient il15_design24 and chain B",
+       "zoom il15_design24 and chain B, 4"
       ]
      },
      "checks": [
@@ -1275,9 +1282,9 @@
       }
      ],
      "hints": [
-      "<p>Use disable and enable to look at one pair at a time.</p>"
+      "<p>Typing disable il15_design24 does the same as clicking its name, and enable switches it back on.</p>"
      ],
-     "explain": "<pre>super il15_design24_af2 and chain B, il15_design24 and chain B\nsuper il15_design13_af2 and chain B, il15_design13 and chain B</pre>",
+     "explain": "<pre>super il15_design24_af2 and chain B, il15_design24 and chain B\ndisable il15_design24\ndisable il15_design24_af2\nenable il15_design13\nenable il15_design13_af2\nsuper il15_design13_af2 and chain B, il15_design13 and chain B\nzoom il15_design13 and chain B, 4</pre>",
      "questions": [
       {
        "ask": "<p>RMSD for the design 13 binder, to one decimal?</p>",
