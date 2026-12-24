@@ -1440,7 +1440,7 @@
     {
      "id": "run",
      "title": "Run a script",
-     "prompt": "<p>The working folder has a script called <span class=\"mono\">interface_figure.pml</span>. Run it with</p><pre>@interface_figure.pml</pre><p>PyMOL prints each line as it runs it. Scroll the output to read the script, then compare the picture with the one you built by hand in lesson 8.</p>",
+     "prompt": "<p>The working folder has a script called <span class=\"mono\">interface_figure.pml</span>. Run it with:</p><pre>@interface_figure.pml</pre><p>PyMOL prints each line as it runs it. Scroll the output to read the script and answer the question below.</p>",
      "setup": {},
      "checks": [
       {
