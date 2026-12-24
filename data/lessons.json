@@ -1354,7 +1354,7 @@
     {
      "id": "transparent",
      "title": "A transparent PNG from the menu",
-     "prompt": "<p>Turn off the opaque background with <code>set ray_opaque_background, 0</code>. Then use the menu: <b>File &gt; Export Image As &gt; PNG...</b>, keep 1200 by 900 at 300 dpi, tick <b>Ray trace</b>, and save.</p>",
+     "prompt": "<p>Turn off the opaque background with <code>set ray_opaque_background, 0</code>. Then use the menu: <b>File &gt; Export Image As &gt; PNG...</b>, keep 1200 by 900 at 300 dpi, tick <b>Ray trace</b>, and save. </p>",
      "setup": {
       "load": [
        "il15_design24.pdb"
