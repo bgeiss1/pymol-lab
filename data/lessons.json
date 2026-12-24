@@ -1390,7 +1390,7 @@
     {
      "id": "scenes",
      "title": "Save a view and come back to it",
-     "prompt": "<p>Turn the molecule to a view you like and store it: <code>scene F1, store</code>. Then print the camera with <code>get_view</code>. Rotate the molecule away, and bring the view back with <code>scene F1</code>.</p>",
+     "prompt": "<p>Turn the molecule to a view you like and store it with <code>scene F1, store</code>. Then print the camera position with <code>get_view</code>. You can then copy the output, paste it into the command line, and you can get back to that orientation. Alternatively, you can rotate the molecule away and bring the view back with <code>scene F1</code>.</p>",
      "setup": {
       "load": [
        "il15_design24.pdb"
