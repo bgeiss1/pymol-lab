@@ -1318,7 +1318,7 @@
     {
      "id": "png",
      "title": "A publication image by command",
-     "prompt": "<p>We set up the binder picture from lesson 8. Make a 300 dpi, ray traced image on a white background:</p><pre>bg_color white\npng binder_fig.png, width=1200, height=900, dpi=300, ray=1</pre><p>The file appears in the strip under the PyMOL window. Click it to download it.</p>",
+     "prompt": "<p>Let's make a 300 dpi, ray traced image on a white background of this IL-15:binder complex. </p><pre>bg_color white\npng binder_fig.png, width=1200, height=900, dpi=300, ray=1</pre><p>The file will appear in the strip under the PyMOL window. Click it to download it.</p>",
      "setup": {
       "load": [
        "il15_design24.pdb"
